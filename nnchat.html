@@ -12,6 +12,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js" defer></script>
 <script src="push.js" defer></script>
 <script src="app.js" defer></script><script src="notify.js" defer></script>
+<script src="push-client.js" defer></script>
 
 <style>
 /* ===== NoName Chatter ===== */
@@ -255,6 +256,464 @@ body.light-theme .profile-status { color: #6a7090 !important; }
 .crop-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none !important; }
 .crop-zoom { width: 100%; margin: 0 0 14px; }
 </style>
+
+<style>
+/* ===== MESSENGER UI: ПРЕМИАЛЬНЫЙ СКИН ===== */
+
+/* панели */
+.people, .chat-pane {
+    background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.02)) !important;
+    border: 1px solid rgba(124,58,237,.20) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 54px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+    backdrop-filter: blur(24px) saturate(160%) !important;
+}
+.chat-shell { gap: 16px !important; }
+
+/* «ЛЮДИ» */
+.people-head {
+    padding: 18px 18px 8px !important;
+    font-size: 11px !important;
+    letter-spacing: .18em !important;
+    color: #8f96c7 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+.people-head::after {
+    content: "" !important;
+    flex: 1 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, rgba(255,255,255,.12), transparent) !important;
+}
+.people-list { padding: 4px 8px 10px !important; gap: 2px !important; }
+
+/* строки людей */
+.person {
+    border-radius: 12px !important;
+    padding: 8px 10px !important;
+    position: relative !important;
+    transition: background .18s ease, border-color .18s ease !important;
+}
+.person:hover { background: rgba(255,255,255,.05) !important; transform: none !important; }
+.person.active {
+    background: linear-gradient(90deg, rgba(124,58,237,.22), rgba(124,58,237,.05)) !important;
+    border-color: rgba(124,58,237,.38) !important;
+}
+.person.active::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -8px !important;
+    top: 9px !important;
+    bottom: 9px !important;
+    width: 3px !important;
+    border-radius: 3px !important;
+    background: linear-gradient(180deg, #a78bfa, #6d28d9) !important;
+}
+.person .av {
+    width: 34px !important;
+    height: 34px !important;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.06), 0 4px 12px rgba(0,0,0,.35) !important;
+}
+.person.active .av {
+    box-shadow: 0 0 0 2px rgba(167,139,250,.65), 0 6px 18px rgba(124,58,237,.38) !important;
+}
+.person .nm { font-weight: 500 !important; }
+.person.active .nm { font-weight: 600 !important; }
+
+/* кнопки внизу списка */
+.people-actions { padding: 10px !important; }
+
+/* верхняя панель чата */
+.chat-top {
+    padding: 14px 18px !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.05), transparent) !important;
+    border-bottom: 1px solid rgba(255,255,255,.07) !important;
+}
+.chat-top h2 { font-size: 16px !important; letter-spacing: -.01em !important; }
+.chat-top .sub { font-size: 12px !important; color: #8f96c7 !important; }
+.chat-top .gear {
+    border-radius: 12px !important;
+    transition: background .15s, border-color .15s, color .15s !important;
+}
+.chat-top .gear:hover {
+    background: rgba(124,58,237,.22) !important;
+    border-color: rgba(124,58,237,.5) !important;
+    color: #fff !important;
+}
+
+/* пустое состояние */
+.chat-empty {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+    color: #8f96c7 !important;
+    font-size: 14px !important;
+}
+.chat-empty::before {
+    content: "" !important;
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 50% !important;
+    background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,.92), rgba(255,255,255,0) 42%),
+        conic-gradient(from 200deg, #a78bfa, #6366f1, #22d3ee, #ec4899, #a78bfa) !important;
+    box-shadow: 0 0 42px rgba(124,58,237,.45), inset -7px -9px 20px rgba(18,7,55,.65) !important;
+    opacity: .88 !important;
+    animation: nnEmptyBob 6s ease-in-out infinite alternate !important;
+}
+@keyframes nnEmptyBob {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-7px) scale(1.04); }
+}
+
+/* поле ввода */
+.chat-input-bar {
+    margin: 10px 14px 14px !important;
+    padding: 7px !important;
+    border-radius: 20px !important;
+    background: rgba(255,255,255,.05) !important;
+    border: 1px solid rgba(255,255,255,.10) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.chat-input-bar input {
+    border-radius: 14px !important;
+    background: rgba(0,0,0,.22) !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    transition: border-color .15s, box-shadow .15s !important;
+}
+.chat-input-bar input:focus {
+    border-color: rgba(167,139,250,.65) !important;
+    box-shadow: 0 0 0 3px rgba(124,58,237,.18) !important;
+}
+.chat-input-bar .attach { border-radius: 14px !important; }
+.chat-input-bar button { border-radius: 14px !important; }
+
+/* пузыри */
+.msg.other .bubble {
+    border-radius: 16px 16px 16px 6px !important;
+}
+.msg.own .bubble {
+    border-radius: 16px 16px 6px 16px !important;
+}
+
+/* светлая тема */
+body.light-theme .person.active {
+    background: linear-gradient(90deg, rgba(124,58,237,.14), transparent) !important;
+}
+body.light-theme .chat-empty { color: #5a6072 !important; }
+body.light-theme .chat-top .sub { color: #6a7090 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-empty::before { animation: none !important; }
+}
+
+/* шар в пустом состоянии не нужен */
+.chat-empty::before { display: none !important; content: none !important; }
+.chat-empty { gap: 0 !important; }
+
+/* ===== ИКОНКИ + ПРОЗРАЧНОСТЬ + ТОНКИЕ РАМКИ ===== */
+
+/* панели прозрачнее */
+.people, .chat-pane {
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)) !important;
+    border-color: rgba(255,255,255,.055) !important;
+    box-shadow: 0 22px 50px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+body.nnchat-page header {
+    border-color: rgba(255,255,255,.055) !important;
+    background: rgba(255,255,255,.035) !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+
+/* тонкие рамки везде */
+.chat-top { border-bottom-color: rgba(255,255,255,.045) !important; }
+.people-actions { border-top-color: rgba(255,255,255,.045) !important; }
+.chat-input-bar { border-color: rgba(255,255,255,.055) !important; }
+.chat-input-bar input { border-color: rgba(255,255,255,.05) !important; }
+.chat-top .gear,
+.chat-input-bar .attach,
+.people-actions button { border-color: rgba(255,255,255,.06) !important; }
+.person.active { border-color: rgba(124,58,237,.22) !important; }
+
+/* телефон в шапке чата */
+#callBtn, .chat-top .gear {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfd5ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 17px 17px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+}
+#callBtn:hover, .chat-top .gear:hover {
+    border-color: rgba(124,58,237,.35) !important;
+    background-color: rgba(124,58,237,.16) !important;
+}
+
+/* скрепка в поле ввода */
+#attachBtn, .chat-input-bar .attach {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfd5ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 19px 19px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+}
+
+/* человечек у каждого диалога */
+.person-prof {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b0d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 15px 15px !important;
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    opacity: .45 !important;
+}
+.person-prof:hover { opacity: .95 !important; transform: none !important; }
+
+/* светлая тема: тёмные иконки */
+body.light-theme #callBtn, body.light-theme .chat-top .gear { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d4360' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E") !important; }
+body.light-theme #attachBtn, body.light-theme .chat-input-bar .attach { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d4360' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") !important; }
+body.light-theme .person-prof { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4f66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'/%3E%3C/svg%3E") !important; }
+
+/* ===== ПЛАВНАЯ АНИМАЦИЯ ВЫБОРА ЧАТА ===== */
+
+.person {
+    transition: background .24s ease, border-color .24s ease,
+                box-shadow .26s ease, transform .12s ease !important;
+    will-change: transform, background;
+}
+.person:active { transform: scale(.985) !important; }
+
+/* лёгкий «всплеск» при выборе */
+.person.active { animation: nnPersonPick .38s cubic-bezier(.22,.7,.3,1) both !important; }
+@keyframes nnPersonPick {
+    0%   { transform: scale(.982); }
+    55%  { transform: scale(1.008); }
+    100% { transform: scale(1); }
+}
+
+/* акцентная полоса слева «выезжает» */
+.person.active::before {
+    animation: nnBarIn .32s cubic-bezier(.22,.7,.3,1) both !important;
+    transform-origin: center !important;
+}
+@keyframes nnBarIn {
+    from { transform: scaleY(.1); opacity: 0; }
+    to   { transform: scaleY(1); opacity: 1; }
+}
+
+/* мягкая вспышка по строке */
+.person::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 12px !important;
+    pointer-events: none !important;
+    opacity: 0;
+    background: radial-gradient(circle at 18% 50%,
+        rgba(167, 139, 250, .45) 0%,
+        rgba(124, 58, 237, .12) 45%,
+        transparent 70%) !important;
+}
+.person.active::after { animation: nnPersonFlash .55s ease-out both !important; }
+@keyframes nnPersonFlash {
+    from { opacity: .95; }
+    to   { opacity: 0; }
+}
+
+/* аватар чуть приподнимается */
+.person .av {
+    transition: box-shadow .26s ease, transform .26s ease !important;
+}
+.person.active .av { transform: scale(1.07); }
+
+@media (prefers-reduced-motion: reduce) {
+    .person, .person.active, .person.active::before, .person.active::after, .person .av {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===== СВОЙ ПРОСМОТР ФАЙЛОВ (лайтбокс) ===== */
+.file-img { cursor: zoom-in; transition: transform .18s ease, filter .18s ease; }
+.file-img:hover { transform: scale(1.015); filter: brightness(1.06); }
+
+.nn-lb {
+    position: fixed; inset: 0; z-index: 9999;
+    display: none; flex-direction: column;
+    background: rgba(5, 6, 15, .90);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+.nn-lb.on { display: flex; }
+.nn-lb-stage {
+    flex: 1; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 26px;
+}
+.nn-lb-img {
+    max-width: 100%; max-height: 100%;
+    border-radius: 14px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+    animation: nnLbIn .25s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes nnLbIn {
+    from { opacity: 0; transform: scale(.94); }
+    to   { opacity: 1; transform: none; }
+}
+.nn-lb-x {
+    position: absolute; top: 16px; right: 16px;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.06);
+    color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+.nn-lb-x:hover { background: rgba(124,58,237,.32); border-color: rgba(124,58,237,.55); }
+.nn-lb-bar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+    background: rgba(10,12,28,.78);
+}
+.nn-lb-name {
+    flex: 1; color: #9aa1c4; font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.nn-lb-dl {
+    font-size: 13px; font-weight: 600; color: #fff; text-decoration: none;
+    padding: 9px 15px; border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+}
+.nn-lb-dl:hover { filter: brightness(1.08); }
+
+/* ===== ПАНЕЛЬ ВВОДА: РЕДИЗАЙН ===== */
+
+.chat-input-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 12px 14px 14px !important;
+    padding: 6px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.018)) !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    box-shadow: 0 16px 38px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.06) !important;
+    transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+.chat-input-bar:focus-within {
+    border-color: rgba(124,58,237,.45) !important;
+    box-shadow: 0 16px 38px rgba(0,0,0,.36), 0 0 0 3px rgba(124,58,237,.16),
+                inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+/* скрепка: круглая, прозрачная */
+#attachBtn, .chat-input-bar .attach {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1px solid transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    opacity: .72 !important;
+    transition: background .16s ease, opacity .16s ease, transform .16s ease !important;
+}
+#attachBtn:hover, .chat-input-bar .attach:hover {
+    background-color: rgba(255,255,255,.08) !important;
+    border-color: rgba(255,255,255,.05) !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* поле ввода: без своей рамки, влитое в капсулу */
+.chat-input-bar input {
+    flex: 1 !important;
+    min-height: 42px !important;
+    padding: 0 8px !important;
+    border: none !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+}
+.chat-input-bar input:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+.chat-input-bar input::placeholder { color: #7d84ad !important; }
+
+/* кнопка отправки: круглая с самолётиком */
+#sendBtn, .chat-input-bar button#sendBtn {
+    position: relative !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+    box-shadow: 0 8px 24px rgba(124,58,237,.45), inset 0 1px 0 rgba(255,255,255,.22) !important;
+    transition: transform .15s ease, box-shadow .2s ease, opacity .15s ease !important;
+    overflow: hidden !important;
+}
+#sendBtn::before, .chat-input-bar button#sendBtn::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E") center / 20px 20px no-repeat !important;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E") center / 20px 20px no-repeat !important;
+}
+#sendBtn:hover, .chat-input-bar button#sendBtn:hover {
+    transform: translateY(-1px) scale(1.04) !important;
+    box-shadow: 0 12px 30px rgba(124,58,237,.6), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+#sendBtn:active, .chat-input-bar button#sendBtn:active {
+    transform: scale(.96) !important;
+}
+#sendBtn:disabled, .chat-input-bar button#sendBtn:disabled {
+    opacity: .38 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* светлая тема */
+body.light-theme .chat-input-bar {
+    background: #ffffff !important;
+    border-color: rgba(70,90,200,.16) !important;
+    box-shadow: 0 10px 26px rgba(80,100,200,.14) !important;
+}
+body.light-theme .chat-input-bar input { background: transparent !important; color: #14162e !important; }
+body.light-theme #attachBtn:hover, body.light-theme .chat-input-bar .attach:hover {
+    background-color: rgba(70,90,200,.08) !important;
+}
+
+/* ===== УВЕДОМЛЕНИЯ В НАСТРОЙКАХ ===== */
+.push-row { margin-bottom: 14px; }
+.push-hint {
+    margin: 6px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: #7d84ad !important;
+}
+body.light-theme .push-hint { color: #5a6072 !important; }
+</style>
 </head>
 <body class="nnchat-page">
 
@@ -373,6 +832,10 @@ body.light-theme .profile-status { color: #6a7090 !important; }
             <div class="time-row">
                 <span id="timeSpent">Проведено на сайте: —</span>
                 <label class="time-toggle"><input type="checkbox" id="hideTime"> Скрыть</label>
+            </div>
+            <div class="push-row">
+                <label class="time-toggle"><input type="checkbox" id="pushToggle"> Уведомления о сообщениях</label>
+                <p class="push-hint" id="pushHint"></p>
             </div>
             <div id="settingsChatBlock" style="display:none;margin-bottom:14px">
                 <button class="danger" id="deleteChatBtn">Удалить этот чат (у обоих)</button>
@@ -598,15 +1061,17 @@ body.light-theme .profile-status { color: #6a7090 !important; }
             var sep = rest.indexOf('|');
             var url = sep >= 0 ? rest.slice(0, sep) : rest;
             var fname = sep >= 0 ? rest.slice(sep + 1) : 'файл';
-            var link = document.createElement('a');
-            link.className = 'file-link';
-            link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.download = fname;
-            link.textContent = '📎 ' + fname;
-            b.appendChild(link);
-            if (/\.(png|jpe?g|gif|webp|bmp)$/i.test(fname)) {
+            var isImg = /\.(png|jpe?g|gif|webp|bmp)$/i.test(fname);
+            if (isImg) {
                 var im = document.createElement('img');
                 im.className = 'file-img'; im.src = url; im.alt = fname;
                 b.appendChild(im);
+            } else {
+                var link = document.createElement('a');
+                link.className = 'file-link';
+                link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.download = fname;
+                link.textContent = '📎 ' + fname;
+                b.appendChild(link);
             }
         } else {
             b.textContent = m.content;
@@ -1192,6 +1657,65 @@ body.light-theme .profile-status { color: #6a7090 !important; }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
+})();
+</script>
+
+<script>
+/* ===== свой просмотр картинок вместо новой страницы ===== */
+(function () {
+    var ov = null;
+    function ensure() {
+        if (ov) return ov;
+        ov = document.createElement('div');
+        ov.className = 'nn-lb';
+        ov.innerHTML = '<button class="nn-lb-x" type="button" aria-label="Закрыть">&times;</button>'
+            + '<div class="nn-lb-stage"><img class="nn-lb-img" alt=""></div>'
+            + '<div class="nn-lb-bar"><span class="nn-lb-name"></span>'
+            + '<a class="nn-lb-dl" download>Скачать</a></div>';
+        document.body.appendChild(ov);
+        ov.addEventListener('click', function (e) {
+            if (e.target === ov || e.target.classList.contains('nn-lb-x')) close();
+        });
+        var stage = ov.querySelector('.nn-lb-stage');
+        stage.addEventListener('click', function (e) { if (e.target === stage) close(); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+        });
+        return ov;
+    }
+    function open(url, name) {
+        var o = ensure();
+        o.querySelector('.nn-lb-img').src = url;
+        o.querySelector('.nn-lb-name').textContent = name || '';
+        var dl = o.querySelector('.nn-lb-dl');
+        dl.href = url;
+        dl.setAttribute('download', name || 'file');
+        o.classList.add('on');
+    }
+    function close() {
+        if (ov) ov.classList.remove('on');
+    }
+    document.addEventListener('click', function (e) {
+        var el = e.target;
+        if (!el || !el.closest) return;
+        var img = el.closest('.file-img');
+        if (img) {
+            e.preventDefault();
+            open(img.src, img.alt || 'изображение');
+            return;
+        }
+        var a = el.closest('.file-link');
+        if (a) {
+            var href = a.getAttribute('href') || '';
+            var name = (a.textContent || '').replace('📎', '').trim();
+            var isImg = /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name) ||
+                        /\.(png|jpe?g|gif|webp|bmp|svg)(\?|#|$)/i.test(href);
+            if (isImg) {
+                e.preventDefault();
+                open(href, name);
+            }
+        }
+    }, true);
 })();
 </script>
 </body>

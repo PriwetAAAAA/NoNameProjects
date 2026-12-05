@@ -2314,3 +2314,1304 @@ html, body { scrollbar-width: none; }
   header .login-btn-nav,
   header .btn-login { font-size: 11px !important; padding: 7px 10px !important; }
 }
+
+
+/* ==================================================================
+   ФИНАЛЬНЫЙ ФИКС ШАПКИ: кнопка темы + кнопки входа/профиля
+   (перекрывает все старые правила выше)
+   ================================================================== */
+
+/* --- кнопка темы: компактная иконка вместо надписи --- */
+#theme-toggle, .theme-toggle-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    margin: 0 0 0 8px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #fff !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    position: relative !important;
+    z-index: 2 !important;
+    overflow: hidden;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+#theme-toggle::before, .theme-toggle-btn::before {
+    content: "🌙" !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    background: none !important;
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+}
+#theme-toggle::after, .theme-toggle-btn::after {
+    content: none !important;
+    display: none !important;
+}
+#theme-toggle:hover, .theme-toggle-btn:hover {
+    background: rgba(124, 58, 237, 0.28) !important;
+    border-color: rgba(124, 58, 237, 0.65) !important;
+}
+
+/* --- светлая тема: солнце + светлая кнопка --- */
+body.light-theme #theme-toggle,
+body.light-theme .theme-toggle-btn {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    color: #16192b !important;
+}
+body.light-theme #theme-toggle::before,
+body.light-theme .theme-toggle-btn::before { content: "☀️" !important; }
+body.light-theme #theme-toggle:hover,
+body.light-theme .theme-toggle-btn:hover {
+    background: #eef0fb !important;
+    border-color: rgba(79, 70, 229, 0.45) !important;
+}
+
+/* --- «Войти» в светлой теме: нормальная кнопка, без чёрных пятен --- */
+body.light-theme #login-btn {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: 1px solid #4f46e5 !important;
+    border-radius: 10px !important;
+    padding: 8px 16px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+body.light-theme #login-btn:hover {
+    background: #4338ca !important;
+    border-color: #4338ca !important;
+    color: #ffffff !important;
+}
+
+/* --- профиль (аватар + ник) в светлой теме: белая пилюля --- */
+body.light-theme #profile-btn {
+    background: #ffffff !important;
+    color: #16192b !important;
+    border: 1px solid rgba(0, 0, 0, 0.12) !important;
+    border-radius: 100px !important;
+    box-shadow: none !important;
+}
+body.light-theme #profile-btn:hover {
+    background: #f3f4fb !important;
+    border-color: rgba(79, 70, 229, 0.45) !important;
+    color: #16192b !important;
+}
+body.light-theme #profile-btn span { color: #16192b !important; }
+body.light-theme #profile-btn img {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #eef0f7;
+}
+
+/* --- убираем старые неоновые псевдо-слои у кнопок шапки в светлой теме --- */
+body.light-theme #login-btn::before,
+body.light-theme #login-btn::after,
+body.light-theme #profile-btn::before,
+body.light-theme #profile-btn::after,
+body.light-theme .nav-link-btn::before,
+body.light-theme .nav-link-btn::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* --- ссылки шапки в светлой теме --- */
+body.light-theme .nav-link { color: #4a4f66 !important; }
+body.light-theme .nav-link:hover { color: #16192b !important; }
+
+/* --- в светлой теме убираем неоновое свечение у заголовков --- */
+body.light-theme #landing h1,
+body.light-theme #projects-section h2,
+body.light-theme main > h1,
+body.light-theme .logo-text,
+body.light-theme .skaduyk-title {
+    text-shadow: none !important;
+}
+
+
+/* ==================================================================
+   ФИКС ШАПКИ V2 — перекрывает старые правила по специфичности
+   ================================================================== */
+
+/* --- кнопка темы: только иконка 36x36 --- */
+html body header .header-right button#theme-toggle,
+html body.light-theme header .header-right button#theme-toggle,
+html body header button#theme-toggle,
+html body.light-theme button#theme-toggle,
+html body button#theme-toggle.theme-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    vertical-align: middle !important;
+    transform: none !important;
+}
+
+/* иконка луны */
+html body header .header-right button#theme-toggle::before,
+html body header button#theme-toggle::before,
+html body button#theme-toggle.theme-toggle::before,
+#theme-toggle::before {
+    content: "🌙" !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    background: none !important;
+    animation: none !important;
+    filter: none !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+}
+
+/* никаких старых псевдо-слоёв */
+html body header .header-right button#theme-toggle::after,
+html body header button#theme-toggle::after,
+html body button#theme-toggle.theme-toggle::after,
+#theme-toggle::after {
+    content: none !important;
+    display: none !important;
+}
+
+html body header .header-right button#theme-toggle:hover,
+html body button#theme-toggle:hover,
+html body button#theme-toggle.theme-toggle:hover {
+    background: rgba(124, 58, 237, 0.28) !important;
+    border-color: rgba(124, 58, 237, 0.65) !important;
+}
+
+/* --- светлая тема: солнце, белая кнопка --- */
+html body.light-theme header .header-right button#theme-toggle,
+html body.light-theme header button#theme-toggle,
+html body.light-theme button#theme-toggle,
+html body.light-theme button#theme-toggle.theme-toggle {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.14) !important;
+    color: #16192b !important;
+}
+
+html body.light-theme header .header-right button#theme-toggle::before,
+html body.light-theme header button#theme-toggle::before,
+html body.light-theme button#theme-toggle::before,
+html body.light-theme button#theme-toggle.theme-toggle::before {
+    content: "☀️" !important;
+    display: inline-block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: none !important;
+}
+
+html body.light-theme header .header-right button#theme-toggle:hover,
+html body.light-theme button#theme-toggle:hover {
+    background: #eef0fb !important;
+    border-color: rgba(79, 70, 229, 0.45) !important;
+}
+
+/* --- «Войти» в светлой теме --- */
+html body.light-theme header .header-right button#login-btn,
+html body.light-theme button#login-btn {
+    background: #4f46e5 !important;
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+    border: 1px solid #4f46e5 !important;
+    border-radius: 10px !important;
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transform: none !important;
+}
+html body.light-theme header .header-right button#login-btn:hover,
+html body.light-theme button#login-btn:hover {
+    background: #4338ca !important;
+    background-color: #4338ca !important;
+    border-color: #4338ca !important;
+    color: #ffffff !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* --- профиль в светлой теме: белая пилюля --- */
+html body.light-theme header .header-right a#profile-btn,
+html body.light-theme header .header-right #profile-btn,
+html body.light-theme a#profile-btn,
+html body.light-theme #profile-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #16192b !important;
+    border: 1px solid rgba(0, 0, 0, 0.12) !important;
+    border-radius: 100px !important;
+    padding: 4px 16px 4px 4px !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+html body.light-theme header .header-right a#profile-btn:hover,
+html body.light-theme header .header-right #profile-btn:hover,
+html body.light-theme #profile-btn:hover {
+    background: #f3f4fb !important;
+    background-color: #f3f4fb !important;
+    border-color: rgba(79, 70, 229, 0.45) !important;
+    color: #16192b !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+html body.light-theme #profile-btn span { color: #16192b !important; }
+html body.light-theme #profile-btn img {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #eef0f7;
+}
+
+/* --- светлая тема: убираем серую плашку у служебных .nav-link-btn --- */
+html body.light-theme .nav-link-btn:not(#login-btn):not(#profile-btn) {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* ==================================================================
+   ФИКС ШАПКИ V3 — кнопка темы в одном стиле с кнопкой профиля
+   (та же пилюля, тот же тон поверхности и рамки)
+   ================================================================== */
+
+html body header .header-right button#theme-toggle,
+html body.light-theme header .header-right button#theme-toggle,
+html body header button#theme-toggle,
+html body.light-theme button#theme-toggle,
+html body button#theme-toggle.theme-toggle {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border-radius: 100px !important;
+    background: rgba(25, 25, 25, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+}
+html body header .header-right button#theme-toggle:hover,
+html body button#theme-toggle:hover,
+html body button#theme-toggle.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(138, 92, 246, 0.35) !important;
+    box-shadow: 0 0 12px rgba(138, 92, 246, 0.15) !important;
+}
+
+/* светлая тема — как белая пилюля профиля */
+html body.light-theme header .header-right button#theme-toggle,
+html body.light-theme header button#theme-toggle,
+html body.light-theme button#theme-toggle,
+html body.light-theme button#theme-toggle.theme-toggle {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.12) !important;
+    border-radius: 100px !important;
+    box-shadow: none !important;
+}
+html body.light-theme header .header-right button#theme-toggle:hover,
+html body.light-theme button#theme-toggle:hover {
+    background: #f3f4fb !important;
+    background-color: #f3f4fb !important;
+    border-color: rgba(79, 70, 229, 0.45) !important;
+    box-shadow: none !important;
+}
+
+/* иконка чуть крупнее по центру */
+html body button#theme-toggle::before {
+    font-size: 17px !important;
+    display: inline-block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* ==================================================================
+   ФИКС ШАПКИ V4 — кнопка темы без рамки, белая иконка-луна
+   ================================================================== */
+
+/* сама кнопка: прозрачная, без рамки и плашки */
+html body header .header-right button#theme-toggle,
+html body.light-theme header .header-right button#theme-toggle,
+html body header button#theme-toggle,
+html body.light-theme button#theme-toggle,
+html body button#theme-toggle.theme-toggle {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    margin: 0 0 0 2px !important;
+    border: none !important;
+    border-radius: 100px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    transform: none !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease !important;
+}
+
+/* лёгкая реакция только при наведении */
+html body header .header-right button#theme-toggle:hover,
+html body button#theme-toggle:hover,
+html body button#theme-toggle.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* белая иконка-луна (SVG-маска, красится в белый) */
+html body header .header-right button#theme-toggle::before,
+html body header button#theme-toggle::before,
+html body button#theme-toggle.theme-toggle::before,
+html body.light-theme header .header-right button#theme-toggle::before,
+html body.light-theme header button#theme-toggle::before,
+html body.light-theme button#theme-toggle::before,
+#theme-toggle::before {
+    content: "" !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 20px !important;
+    height: 20px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    border-radius: 0 !important;
+    background: none !important;
+    background-color: #ffffff !important;
+    animation: none !important;
+    filter: none !important;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 20px 20px;
+    mask-size: 20px 20px;
+}
+
+/* в светлой теме иконка тёмная, чтобы было видно */
+html body.light-theme header .header-right button#theme-toggle::before,
+html body.light-theme header button#theme-toggle::before,
+html body.light-theme button#theme-toggle::before,
+html body.light-theme button#theme-toggle.theme-toggle::before {
+    background-color: #16192b !important;
+}
+
+html body.light-theme header .header-right button#theme-toggle:hover,
+html body.light-theme button#theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* никаких теней у кнопки */
+html body button#theme-toggle::after { content: none !important; display: none !important; }
+
+
+/* ==================================================================
+   ЧИСТЫЙ ФОН + 3D-ЭМБЛЕМА В ГЕРОЕ
+   ================================================================== */
+
+/* убираем сетку */
+body {
+    background-image: none !important;
+}
+
+/* убираем «ездящую» линию-скан */
+body::after {
+    display: none !important;
+    content: none !important;
+    animation: none !important;
+    background: none !important;
+}
+
+/* 3D-эмблема: шар + лучи вспышки в цветах NoName */
+.hero-orb {
+    position: relative;
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 18px;
+}
+.orb-glow {
+    position: absolute;
+    inset: -60%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(139, 92, 246, .55) 0%,
+        rgba(99, 102, 241, .28) 40%,
+        rgba(34, 211, 238, .10) 58%,
+        transparent 72%);
+    filter: blur(26px);
+    pointer-events: none;
+}
+.orb-rays {
+    position: absolute;
+    inset: -45%;
+    pointer-events: none;
+}
+.orb-rays::before,
+.orb-rays::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(to right,
+        transparent 0%,
+        rgba(167, 139, 250, .10) 22%,
+        rgba(196, 181, 253, .85) 50%,
+        rgba(167, 139, 250, .10) 78%,
+        transparent 100%);
+    filter: blur(4px);
+    transform: translate(-50%, -50%);
+}
+.orb-rays::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+.orb-core {
+    position: absolute;
+    inset: 24%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 27%,
+            rgba(255, 255, 255, .98) 0 5%,
+            rgba(233, 228, 255, .72) 11%,
+            rgba(167, 139, 250, .28) 22%,
+            transparent 36%),
+        radial-gradient(circle at 72% 76%,
+            rgba(30, 11, 82, .95) 0%,
+            rgba(59, 26, 143, .55) 34%,
+            transparent 62%),
+        radial-gradient(circle at 50% 50%,
+            #a78bfa 0%,
+            #8b5cf6 32%,
+            #6d28d9 58%,
+            #3b0f8f 82%,
+            #1e0b52 100%);
+    box-shadow:
+        inset -9px -12px 26px rgba(0, 0, 0, .55),
+        inset 7px 9px 20px rgba(255, 255, 255, .18),
+        0 0 44px rgba(124, 58, 237, .6);
+}
+body.light-theme .orb-glow {
+    background: radial-gradient(circle,
+        rgba(124, 58, 237, .35) 0%,
+        rgba(79, 70, 229, .16) 45%,
+        transparent 72%);
+}
+body.light-theme .orb-core {
+    box-shadow:
+        inset -9px -12px 26px rgba(30, 11, 82, .45),
+        inset 7px 9px 20px rgba(255, 255, 255, .35),
+        0 0 34px rgba(124, 58, 237, .35);
+}
+
+@media (max-width: 640px) {
+    .hero-orb { width: 112px; height: 112px; margin-bottom: 14px; }
+}
+
+
+/* ==================================================================
+   ОБЪЁМНОЕ СВЕЧЕНИЕ ПОЗАДИ ЗАГОЛОВКА (вместо эмблемы)
+   ================================================================== */
+
+#landing {
+    position: relative !important;
+    isolation: isolate;
+}
+
+/* большой цветной свет */
+#landing::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -2 !important;
+    left: 50%;
+    top: 46%;
+    width: min(1080px, 132vw);
+    height: min(660px, 84vw);
+    transform: translate(-50%, -50%);
+    border-radius: 50% !important;
+    background:
+        radial-gradient(ellipse 60% 62% at 42% 44%,
+            rgba(139, 92, 246, .82) 0%,
+            rgba(124, 58, 237, .42) 38%,
+            transparent 72%),
+        radial-gradient(ellipse 52% 56% at 61% 57%,
+            rgba(79, 70, 229, .72) 0%,
+            rgba(67, 56, 202, .30) 42%,
+            transparent 74%),
+        radial-gradient(ellipse 40% 44% at 52% 37%,
+            rgba(34, 211, 238, .38) 0%,
+            transparent 70%),
+        radial-gradient(ellipse 34% 38% at 36% 65%,
+            rgba(236, 72, 153, .26) 0%,
+            transparent 72%);
+    filter: blur(54px) saturate(135%);
+    opacity: .95;
+    pointer-events: none !important;
+    display: block !important;
+}
+
+/* объём: блик сверху-слева + тень внутри */
+#landing::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    left: 50%;
+    top: 44%;
+    width: min(660px, 84vw);
+    height: min(380px, 48vw);
+    transform: translate(-50%, -50%) rotate(-8deg);
+    border-radius: 48% 52% 55% 45% / 55% 45% 55% 45% !important;
+    background:
+        radial-gradient(ellipse 30% 26% at 33% 27%,
+            rgba(255, 255, 255, .50) 0%,
+            transparent 60%),
+        radial-gradient(ellipse 72% 72% at 63% 74%,
+            rgba(18, 7, 55, .80) 0%,
+            transparent 66%),
+        radial-gradient(ellipse 82% 82% at 50% 50%,
+            rgba(139, 92, 246, .50) 0%,
+            rgba(79, 70, 229, .24) 55%,
+            transparent 78%);
+    filter: blur(24px);
+    opacity: .8;
+    pointer-events: none !important;
+    display: block !important;
+}
+
+/* в светлой теме свечение мягче */
+body.light-theme #landing::before {
+    opacity: .5;
+    filter: blur(58px) saturate(120%);
+}
+body.light-theme #landing::after {
+    opacity: .35;
+}
+
+
+/* ==================================================================
+   ГЕРОЙ: 3D-БЛОБЫ (как pwgood.store, но в цветах NoName)
+   ================================================================== */
+
+#landing {
+    position: relative !important;
+    isolation: isolate;
+    background: radial-gradient(ellipse 62% 58% at 50% 44%,
+        rgba(124, 58, 237, .20) 0%,
+        rgba(79, 70, 229, .10) 45%,
+        transparent 72%) !important;
+}
+
+#landing::before,
+#landing::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    display: block !important;
+    border-radius: 0 !important;
+    filter: none !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    pointer-events: none !important;
+}
+
+/* левый блоб */
+#landing::before {
+    background-image: url("hero-blob-left.png") !important;
+    left: 50% !important;
+    top: 46% !important;
+    right: auto !important;
+    width: min(860px, 78vw) !important;
+    height: min(860px, 78vw) !important;
+    transform: translate(-122%, -50%) !important;
+    opacity: .95 !important;
+}
+
+/* правый блоб */
+#landing::after {
+    background-image: url("hero-blob-right.png") !important;
+    left: 50% !important;
+    top: 42% !important;
+    right: auto !important;
+    width: min(720px, 64vw) !important;
+    height: min(720px, 64vw) !important;
+    transform: translate(16%, -50%) !important;
+    opacity: .9 !important;
+}
+
+/* светлая тема — мягче */
+body.light-theme #landing {
+    background: radial-gradient(ellipse 62% 58% at 50% 44%,
+        rgba(124, 58, 237, .10) 0%,
+        transparent 70%) !important;
+}
+body.light-theme #landing::before { opacity: .55 !important; }
+body.light-theme #landing::after { opacity: .5 !important; }
+
+/* телефоны */
+@media (max-width: 900px) {
+    #landing::before {
+        width: min(620px, 96vw) !important;
+        height: min(620px, 96vw) !important;
+        transform: translate(-92%, -50%) !important;
+        opacity: .8 !important;
+    }
+    #landing::after { display: none !important; }
+}
+@media (max-width: 640px) {
+    #landing::before {
+        width: 128vw !important;
+        height: 128vw !important;
+        transform: translate(-50%, -50%) !important;
+        opacity: .55 !important;
+    }
+}
+
+
+/* ==================================================================
+   ГЕРОЙ V2: 3D-БЛОБЫ ПО КРАЯМ (живой свет, а не серые пятна)
+   ================================================================== */
+
+#landing::before,
+#landing::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    display: block !important;
+    border-radius: 0 !important;
+    filter: none !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    pointer-events: none !important;
+    mix-blend-mode: screen;
+}
+
+/* левый */
+#landing::before {
+    background-image: url("hero-blob-left.png") !important;
+    left: -3% !important;
+    right: auto !important;
+    top: 2% !important;
+    width: min(600px, 44vw) !important;
+    height: min(600px, 44vw) !important;
+    transform: none !important;
+    opacity: .9 !important;
+}
+
+/* правый */
+#landing::after {
+    background-image: url("hero-blob-right.png") !important;
+    right: -2% !important;
+    left: auto !important;
+    top: -4% !important;
+    width: min(520px, 38vw) !important;
+    height: min(520px, 38vw) !important;
+    transform: none !important;
+    opacity: .85 !important;
+}
+
+body.light-theme #landing::before,
+body.light-theme #landing::after {
+    mix-blend-mode: normal;
+    opacity: .35 !important;
+}
+
+@media (max-width: 900px) {
+    #landing::before {
+        width: min(460px, 62vw) !important;
+        height: min(460px, 62vw) !important;
+        left: -14% !important;
+        opacity: .75 !important;
+    }
+    #landing::after {
+        width: min(380px, 52vw) !important;
+        height: min(380px, 52vw) !important;
+        right: -16% !important;
+        opacity: .65 !important;
+    }
+}
+@media (max-width: 640px) {
+    #landing::after { display: none !important; }
+    #landing::before {
+        left: -30% !important;
+        width: min(420px, 96vw) !important;
+        height: min(420px, 96vw) !important;
+        opacity: .55 !important;
+    }
+}
+
+
+/* ==================================================================
+   ГЕРОЙ: МЯГКИЙ ОБЪЁМНЫЙ ШАР НАД ЗАГОЛОВКОМ (pwgood-стиль)
+   ================================================================== */
+
+/* старые пятна выключаем */
+#landing::before, #landing::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* место под шар */
+#landing {
+    position: relative !important;
+    padding-top: 214px !important;
+}
+
+#landing .hero-orb2 {
+    position: absolute !important;
+    left: 50% !important;
+    top: 18px !important;
+    width: min(262px, 62vw) !important;
+    height: min(262px, 62vw) !important;
+    transform: translateX(-50%) !important;
+    background: url("hero-orb-soft.png") center / contain no-repeat !important;
+    mix-blend-mode: screen;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    animation: nnOrbFloat 11s ease-in-out infinite alternate,
+               nnOrbHue 19s ease-in-out infinite;
+}
+
+@keyframes nnOrbFloat {
+    from { transform: translateX(-50%) translateY(0) scale(1); }
+    to   { transform: translateX(-50%) translateY(14px) scale(1.05); }
+}
+@keyframes nnOrbHue {
+    0%   { filter: hue-rotate(0deg) saturate(1.05) brightness(1); }
+    50%  { filter: hue-rotate(-12deg) saturate(1.22) brightness(1.06); }
+    100% { filter: hue-rotate(0deg) saturate(1.05) brightness(1); }
+}
+
+/* светлая тема */
+body.light-theme #landing .hero-orb2 {
+    mix-blend-mode: normal;
+    opacity: .75;
+}
+
+@media (max-width: 640px) {
+    #landing { padding-top: 170px !important; }
+    #landing .hero-orb2 {
+        width: min(190px, 54vw) !important;
+        height: min(190px, 54vw) !important;
+        top: 12px !important;
+    }
+}
+
+/* уважаем «уменьшенное движение» */
+@media (prefers-reduced-motion: reduce) {
+    #landing .hero-orb2 { animation: none !important; }
+}
+
+
+/* ==================================================================
+   ЖИВОЙ ШАР НА CSS (без картинки): вращение, дыхание, морфинг, свечение
+   ================================================================== */
+
+#landing .hero-orb2 {
+    background: none !important;
+    background-image: none !important;
+    filter: none !important;
+    animation: nnOrbBreathe 7.5s ease-in-out infinite alternate !important;
+}
+
+/* ореол-свечение */
+#landing .hero-orb2 .orb-halo {
+    position: absolute;
+    inset: -62%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(139, 92, 246, .58) 0%,
+        rgba(99, 102, 241, .30) 36%,
+        rgba(34, 211, 238, .13) 58%,
+        transparent 74%);
+    filter: blur(30px);
+    animation: nnOrbHalo 5.5s ease-in-out infinite alternate;
+}
+
+/* силуэт: «дышит» и меняет форму */
+#landing .hero-orb2 .orb-shape {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 48% 52% 55% 45% / 55% 45% 55% 45%;
+    background: #6d28d9;
+    box-shadow:
+        inset -18px -22px 44px rgba(18, 7, 55, .80),
+        inset 14px 16px 32px rgba(255, 255, 255, .18),
+        0 0 42px rgba(124, 58, 237, .55);
+    animation: nnOrbMorph 9s ease-in-out infinite alternate;
+}
+
+/* вращающийся цветной перелив */
+#landing .hero-orb2 .orb-spin {
+    position: absolute;
+    inset: -35%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+        #ddd6fe 0deg,
+        #a78bfa 55deg,
+        #8b5cf6 110deg,
+        #6366f1 165deg,
+        #22d3ee 225deg,
+        #818cf8 285deg,
+        #ec4899 325deg,
+        #ddd6fe 360deg);
+    filter: blur(6px) saturate(140%);
+    animation: nnOrbSpin 24s linear infinite;
+}
+
+/* блик поверх (не вращается) */
+#landing .hero-orb2 .orb-shape::after {
+    content: "";
+    position: absolute;
+    left: 21%;
+    top: 16%;
+    width: 36%;
+    height: 32%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(255, 255, 255, .98) 0%,
+        rgba(255, 255, 255, .55) 34%,
+        rgba(255, 255, 255, 0) 70%);
+    filter: blur(7px);
+    animation: nnOrbShine 8s ease-in-out infinite alternate;
+}
+#landing .hero-orb2 .orb-shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 74% 78%,
+        rgba(12, 4, 40, .78) 0%,
+        rgba(12, 4, 40, .30) 42%,
+        transparent 68%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes nnOrbBreathe {
+    from { transform: translateX(-50%) translateY(0) scale(1); }
+    to   { transform: translateX(-50%) translateY(13px) scale(1.06); }
+}
+@keyframes nnOrbHalo {
+    from { opacity: .72; transform: scale(1); }
+    to   { opacity: 1; transform: scale(1.14); }
+}
+@keyframes nnOrbMorph {
+    0%   { border-radius: 48% 52% 55% 45% / 55% 45% 55% 45%; }
+    50%  { border-radius: 57% 43% 46% 54% / 45% 57% 43% 55%; }
+    100% { border-radius: 44% 56% 52% 48% / 58% 42% 57% 43%; }
+}
+@keyframes nnOrbSpin {
+    to { transform: rotate(360deg); }
+}
+@keyframes nnOrbShine {
+    from { transform: translate(0, 0) scale(1); opacity: .85; }
+    to   { transform: translate(12px, 9px) scale(1.10); opacity: 1; }
+}
+
+/* светлая тема */
+body.light-theme #landing .hero-orb2 { mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+    #landing .hero-orb2,
+    #landing .hero-orb2 .orb-halo,
+    #landing .hero-orb2 .orb-shape,
+    #landing .hero-orb2 .orb-spin,
+    #landing .hero-orb2 .orb-shape::after { animation: none !important; }
+}
+
+
+/* ==================================================================
+   ЖИВОЙ ШАР V2 — мягкие края, светящееся ядро, плавный перелив
+   ================================================================== */
+
+#landing .hero-orb2 {
+    width: min(252px, 58vw) !important;
+    height: min(252px, 58vw) !important;
+    top: 22px !important;
+}
+
+/* большой мягкий ореол */
+#landing .hero-orb2 .orb-halo {
+    inset: -95% !important;
+    background: radial-gradient(circle,
+        rgba(139, 92, 246, .70) 0%,
+        rgba(99, 102, 241, .38) 34%,
+        rgba(56, 189, 248, .14) 56%,
+        transparent 76%) !important;
+    filter: blur(52px) !important;
+    animation: nnOrbHalo 6s ease-in-out infinite alternate !important;
+}
+
+/* сам шар: мягкий, «тающий» край */
+#landing .hero-orb2 .orb-shape {
+    inset: 4% !important;
+    background: none !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    filter: blur(20px) saturate(150%) !important;
+    box-shadow: none !important;
+    animation: nnOrbMorph 10s ease-in-out infinite alternate !important;
+}
+
+/* перелив внутри */
+#landing .hero-orb2 .orb-spin {
+    inset: -22% !important;
+    border-radius: 50% !important;
+    background: conic-gradient(from 0deg,
+        #ede9fe 0deg,
+        #c4b5fd 34deg,
+        #a78bfa 70deg,
+        #8b5cf6 108deg,
+        #6d28d9 146deg,
+        #7c3aed 184deg,
+        #6366f1 222deg,
+        #818cf8 258deg,
+        #a5b4fc 292deg,
+        #e879f9 326deg,
+        #ede9fe 360deg) !important;
+    filter: blur(10px) saturate(170%) brightness(1.06) !important;
+    animation: nnOrbSpin 26s linear infinite !important;
+}
+
+/* яркое ядро + блик */
+#landing .hero-orb2 .orb-shape::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 26% !important;
+    top: 20% !important;
+    width: 38% !important;
+    height: 34% !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle,
+        rgba(255, 255, 255, .98) 0%,
+        rgba(240, 235, 255, .70) 30%,
+        rgba(255, 255, 255, 0) 72%) !important;
+    filter: blur(13px) !important;
+    animation: nnOrbShine 9s ease-in-out infinite alternate !important;
+}
+
+/* лёгкое затемнение снизу-справа — объём */
+#landing .hero-orb2 .orb-shape::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(circle at 76% 80%,
+        rgba(14, 5, 44, .55) 0%,
+        rgba(14, 5, 44, .20) 44%,
+        transparent 70%) !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 640px) {
+    #landing .hero-orb2 {
+        width: min(186px, 52vw) !important;
+        height: min(186px, 52vw) !important;
+        top: 16px !important;
+    }
+    #landing .hero-orb2 .orb-shape { filter: blur(15px) saturate(150%) !important; }
+}
+
+
+/* ==================================================================
+   ЖИВОЙ ШАР V3 — неровная форма + сильное свечение
+   ================================================================== */
+
+/* форма: не круг, а капля/амеба */
+#landing .hero-orb2 .orb-shape {
+    filter: blur(13px) saturate(170%) brightness(1.14) !important;
+    border-radius: 62% 38% 44% 56% / 58% 42% 62% 38% !important;
+    animation: nnOrbMorph2 13s ease-in-out infinite alternate !important;
+}
+
+@keyframes nnOrbMorph2 {
+    0%   { border-radius: 62% 38% 44% 56% / 58% 42% 62% 38%; }
+    33%  { border-radius: 40% 60% 66% 34% / 38% 66% 34% 62%; }
+    66%  { border-radius: 58% 42% 36% 64% / 64% 36% 58% 42%; }
+    100% { border-radius: 46% 54% 60% 40% / 52% 44% 66% 34%; }
+}
+
+/* ближний ореол — ярче и шире */
+#landing .hero-orb2 .orb-halo {
+    inset: -115% !important;
+    background: radial-gradient(circle,
+        rgba(178, 152, 255, .90) 0%,
+        rgba(139, 92, 246, .62) 24%,
+        rgba(99, 102, 241, .34) 44%,
+        rgba(56, 189, 248, .14) 60%,
+        transparent 78%) !important;
+    filter: blur(46px) !important;
+    opacity: 1 !important;
+    animation: nnOrbHalo 5s ease-in-out infinite alternate !important;
+}
+
+/* дальнее свечение за шаром */
+#landing .hero-orb2::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -170% !important;
+    z-index: -1 !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle,
+        rgba(124, 58, 237, .40) 0%,
+        rgba(79, 70, 229, .20) 38%,
+        rgba(34, 211, 238, .07) 58%,
+        transparent 74%) !important;
+    filter: blur(60px) !important;
+    pointer-events: none !important;
+    animation: nnOrbHalo 7.5s ease-in-out infinite alternate !important;
+}
+
+/* ядро-блик ярче и больше */
+#landing .hero-orb2 .orb-shape::after {
+    left: 24% !important;
+    top: 17% !important;
+    width: 44% !important;
+    height: 40% !important;
+    background: radial-gradient(circle,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(245, 240, 255, .85) 26%,
+        rgba(255, 255, 255, 0) 74%) !important;
+    filter: blur(11px) !important;
+    animation: nnOrbShine 8s ease-in-out infinite alternate !important;
+}
+
+/* перелив ярче */
+#landing .hero-orb2 .orb-spin {
+    filter: blur(8px) saturate(185%) brightness(1.12) !important;
+}
+
+/* дыхание заметнее */
+#landing .hero-orb2 {
+    animation: nnOrbBreathe2 7s ease-in-out infinite alternate !important;
+}
+@keyframes nnOrbBreathe2 {
+    from { transform: translateX(-50%) translateY(-6px) scale(1); }
+    to   { transform: translateX(-50%) translateY(10px) scale(1.09); }
+}
+
+
+/* ==================================================================
+   РЕДКИЕ МЯГКИЕ ЛУЧИ ОТ ШАРА
+   ================================================================== */
+
+#landing .hero-orb2 .orb-rays {
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 4 !important;
+}
+
+#landing .hero-orb2 .orb-rays i {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: var(--w, 200%);
+    height: var(--h, 10px);
+    border-radius: 50% !important;
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(216, 205, 255, .10) 16%,
+        rgba(255, 255, 255, .85) 50%,
+        rgba(216, 205, 255, .10) 84%,
+        rgba(255, 255, 255, 0) 100%);
+    filter: blur(7px);
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--a, 0deg)) scaleX(.7);
+    animation: nnRay 9s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    mix-blend-mode: screen;
+}
+
+#landing .hero-orb2 .orb-rays i:nth-child(1) { --a: 0deg;   --d: 0s;    --h: 9px;  --w: 215%; }
+#landing .hero-orb2 .orb-rays i:nth-child(2) { --a: 28deg;  --d: 1.6s;  --h: 7px;  --w: 185%; }
+#landing .hero-orb2 .orb-rays i:nth-child(3) { --a: -22deg; --d: 3.2s;  --h: 11px; --w: 235%; }
+#landing .hero-orb2 .orb-rays i:nth-child(4) { --a: 62deg;  --d: 4.8s;  --h: 8px;  --w: 195%; }
+#landing .hero-orb2 .orb-rays i:nth-child(5) { --a: -58deg; --d: 6.4s;  --h: 7px;  --w: 178%; }
+#landing .hero-orb2 .orb-rays i:nth-child(6) { --a: 90deg;  --d: 7.6s;  --h: 9px;  --w: 168%; }
+
+@keyframes nnRay {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--a, 0deg)) scaleX(.70);
+    }
+    5% {
+        opacity: .95;
+        transform: translate(-50%, -50%) rotate(var(--a, 0deg)) scaleX(1);
+    }
+    12% {
+        opacity: .55;
+        transform: translate(-50%, -50%) rotate(var(--a, 0deg)) scaleX(1.04);
+    }
+    22% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--a, 0deg)) scaleX(1.10);
+    }
+}
+
+@media (max-width: 640px) {
+    #landing .hero-orb2 .orb-rays i { filter: blur(5px); }
+    #landing .hero-orb2 .orb-rays i:nth-child(1) { --w: 170%; }
+    #landing .hero-orb2 .orb-rays i:nth-child(3) { --w: 185%; }
+    #landing .hero-orb2 .orb-rays i:nth-child(4) { --w: 165%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #landing .hero-orb2 .orb-rays { display: none !important; }
+}
+
+
+/* ==================================================================
+   ЛУЧИ-СЕКТОРЫ: круг делится на клетки (как в референсе)
+   ================================================================== */
+
+/* старые тонкие линии выключаем */
+#landing .hero-orb2 .orb-rays { display: none !important; }
+
+#landing .hero-orb2 .orb-burst {
+    position: absolute !important;
+    inset: -52% !important;
+    z-index: 4 !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+    background: repeating-conic-gradient(from 0deg at 50% 50%,
+        rgba(255, 255, 255, 0) 0deg 11deg,
+        rgba(228, 218, 255, .62) 11deg 17deg,
+        rgba(255, 255, 255, 0) 17deg 28deg);
+    -webkit-mask-image: radial-gradient(circle,
+        transparent 0 33%,
+        rgba(0, 0, 0, .95) 47%,
+        rgba(0, 0, 0, .55) 62%,
+        transparent 82%);
+    mask-image: radial-gradient(circle,
+        transparent 0 33%,
+        rgba(0, 0, 0, .95) 47%,
+        rgba(0, 0, 0, .55) 62%,
+        transparent 82%);
+    filter: blur(5px);
+    opacity: 0;
+    mix-blend-mode: screen;
+    animation: nnBurstFlash 9s ease-in-out infinite,
+               nnBurstSpin 48s linear infinite;
+}
+
+@keyframes nnBurstFlash {
+    0%, 100% { opacity: 0; }
+    5%       { opacity: .85; }
+    12%      { opacity: .55; }
+    24%      { opacity: 0; }
+}
+
+@keyframes nnBurstSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+    #landing .hero-orb2 .orb-burst { inset: -46% !important; filter: blur(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #landing .hero-orb2 .orb-burst { display: none !important; }
+}
+
+
+/* ==================================================================
+   СИЯНИЕ ПРИ ОТКРЫТИИ СТРАНИЦЫ (один раз, ~1.2 сек)
+   ================================================================== */
+
+/* секторные лучи убираем */
+#landing .hero-orb2 .orb-burst { display: none !important; }
+
+/* мягкая вспышка вокруг шара — один раз */
+#landing .hero-orb2::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -170% !important;
+    z-index: -2 !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle,
+        rgba(210, 198, 255, .90) 0%,
+        rgba(139, 92, 246, .55) 30%,
+        rgba(99, 102, 241, .22) 52%,
+        transparent 72%) !important;
+    filter: blur(46px) !important;
+    opacity: 0;
+    pointer-events: none !important;
+    animation: nnOrbIntroHalo 1.3s cubic-bezier(.22, .7, .3, 1) 1 both !important;
+}
+
+/* сам шар вспыхивает и плавно возвращается */
+#landing .hero-orb2 .orb-shape {
+    animation:
+        nnOrbMorph2 13s ease-in-out infinite alternate,
+        nnOrbIntroShape 1.3s cubic-bezier(.22, .7, .3, 1) 1 both !important;
+}
+
+@keyframes nnOrbIntroHalo {
+    0%   { opacity: 0; transform: scale(1.5); }
+    22%  { opacity: 1; transform: scale(1.06); }
+    55%  { opacity: .55; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes nnOrbIntroShape {
+    0%   { filter: blur(13px) saturate(170%) brightness(2.05); }
+    25%  { filter: blur(13px) saturate(175%) brightness(1.70); }
+    60%  { filter: blur(13px) saturate(172%) brightness(1.32); }
+    100% { filter: blur(13px) saturate(170%) brightness(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #landing .hero-orb2::before { display: none !important; }
+}

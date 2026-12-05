@@ -80,6 +80,8 @@ function initTheme() {
         applyTheme('dark');
     }
     if (themeToggle) {
+        themeToggle.setAttribute('aria-label', 'Сменить тему');
+        themeToggle.setAttribute('title', 'Светлая / тёмная тема');
         themeToggle.removeEventListener('click', toggleTheme);
         themeToggle.addEventListener('click', toggleTheme);
     }
