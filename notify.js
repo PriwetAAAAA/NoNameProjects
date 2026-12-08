@@ -4,7 +4,7 @@
 (function () {
     var SB_URL = "https://phqorijqnkngxbvsyqli.supabase.co";
     var SB_KEY = "sb_publishable_8WhmMVAwFrADpdKq-Dv9Vw_zhBXi3PC";
-    var SOUND = "/sounds/unique-02-wood.wav";
+    var SOUND = "/unique-02-wood.wav";
 
     var myId = '';
     var toastEl = null;

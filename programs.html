@@ -1,1 +1,143 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/programs/"><script>location.replace(&#39;/programs/&#39; + (location.hash || ""));</script></head><body style="background:#04060a"></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/mascot.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoName Projects — Проекты</title>
+    <!-- Подключение Supabase JS (актуальная стабильная версия) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <!-- Подключение внешних стилей и скриптов -->
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script><script src="/notify.js" defer></script><script src="/anim.js" defer></script>
+<style>
+/* шакализатор-плитка */
+.shakal-card{position:relative;overflow:hidden}
+.shakal-card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,rgba(255,46,196,.09) 0 1px,transparent 1px 3px);
+  opacity:0;transition:opacity .25s}
+.shakal-card:hover::before{opacity:1}
+.shakal-card>*{position:relative;z-index:1}
+.shakal-joke{font-size:12px!important;color:rgba(255,255,255,.5)!important;font-weight:700}
+.shakal-card:hover{animation:shkCard .12s steps(2) infinite;border-color:rgba(255,46,196,.7)!important;
+  box-shadow:0 0 0 2px rgba(255,46,196,.3),0 16px 46px rgba(255,46,196,.4),0 0 70px rgba(0,255,163,.25)!important}
+.shakal-card:hover h3{text-shadow:3px 0 #ff2ec4,-3px 0 #00ffa3;animation:shkHue 1s linear infinite}
+.shakal-card:hover .shakal-joke{color:#ffe600!important;transform:rotate(-2deg)}
+.shakal-card:hover .project-btn{background:linear-gradient(135deg,#ffe600,#ff2ec4)!important;color:#000!important;
+  font-weight:900;animation:shkPulse .35s ease-in-out infinite alternate}
+.shakal-card:hover img{animation:shkImg .15s steps(2) infinite;filter:drop-shadow(0 0 18px #ff2ec4)}
+@keyframes shkCard{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-.6deg)}50%{transform:translate(2px,-1px) rotate(.6deg)}75%{transform:translate(-1px,2px) rotate(-.3deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes shkImg{0%{transform:translate(0,0)}50%{transform:translate(-3px,2px)}100%{transform:translate(3px,-2px)}}
+@keyframes shkHue{from{filter:hue-rotate(0)}to{filter:hue-rotate(360deg)}}
+@keyframes shkPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+</style>
+</head>
+<body>
+    <!-- ШАПКА В СТИЛЕ PWGOODSTORE -->
+    <header>
+        <div class="header-left">
+            <a href="/" class="logo-link">
+                <img src="/mascot.png" alt="NoName" class="site-logo-img">
+                <span class="logo-text">NoName Projects</span>
+            </a>
+        </div>
+        <div class="header-center">
+            <a href="/projects/" class="nav-link">Проекты</a>
+        </div>
+<div class="header-right">
+    <button id="theme-toggle">Тема</button>
+    <button id="login-btn" class="nav-link-btn">Войти</button>
+    <div id="profile-btn" class="nav-link-btn" style="display: none; cursor: pointer; align-items: center;"></div>
+</div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main>
+        <!-- БЛОК ПРОЕКТОВ -->
+        <section id="projects-section">
+            <h2>Приложения</h2>
+            <div class="projects-grid">
+
+                <!-- Новая карточка: -->
+                <div class="project-card">
+                    <img src="/betterdiscord.png" alt="bds" class="project-card-img-md">
+                    <h3>BetterDiscord</h3>
+                    <p>расширенное дополнение для мессенджера Discord.</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <a href="https://betterdiscord.app" class="project-btn">Открыть Официальный Сайт</a>
+                </div>
+
+                <!-- Новая карточка: -->
+                <div class="project-card">
+                    <img src="/milleniun.png" alt="bds" class="project-card-img-md">
+                    <h3>Millenium</h3>
+                    <p>расширенное дополнение для изестной платформы Steam.</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <a href="https://steambrew.app" class="project-btn">Открыть Официальный Сайт</a>
+                </div>
+
+                <!-- Новая карточка: -->
+                <div class="project-card">
+                    <img src="/modrinth.png" alt="bds" class="project-card-img-md">
+                    <h3>Modrinth</h3>
+                    <p>Minecraft лаучер от популярного сайта Modrinth.</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <a href="https://modrinth.com" class="project-btn">Открыть Официальный Сайт</a>
+                </div>
+
+                <!-- NoName Blur -->
+                <div class="project-card">
+                    <img src="/nnblur.png" alt="NoName Blur" class="project-card-img-md">
+                    <h3>NoName Blur</h3>
+                    <p>размытие экрана по хоткею, висит в трее. Живёт в «Мелких утилитах».</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <a href="/utils/" class="project-btn">Открыть</a>
+                </div>
+
+                <!-- LaTeX -->
+                <div class="project-card">
+                    <img src="/lanntex.png" alt="latex" class="project-card-img-ml">
+                    <h3>LaTeX</h3>
+                    <p>страничка, сделанная ради пяти пятерок по алгебре.</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <a href="/latex/" class="project-btn">Открыть</a>
+                </div>
+
+                <!-- NoName Drop -->
+                <div class="project-card">
+                    <img src="/drop.png" alt="NoName Drop" class="project-card-img">
+                    <h3>NoName Drop</h3>
+                    <p>Передача файлов и зеркало экрана телефона на ПК по USB-кабелю.</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    <a href="/drop/" class="project-btn">Открыть</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЛИЧНЫЙ КАБИНЕТ (скрыт по умолчанию, показывается после авторизации) -->
+        <section id="profile" style="display: none;">
+            <div class="profile-header">
+                <!-- Круглая аватарка -->
+                <img id="avatar" src="" alt="Аватар пользователя" class="avatar">
+                <div class="profile-info">
+                    <h2 id="username">Пользователь</h2>
+                    <p id="status">Статус: Не установлен</p>
+                </div>
+            </div>
+            <div class="friends-section">
+                <h3>Друзья</h3>
+                <ul id="friends-list">
+                    <!-- Список будет заполняться динамически из таблицы profiles -->
+                </ul>
+            </div>
+            <button id="logout-btn" class="btn-secondary">Выйти</button>
+        </section>
+    </main>
+</html>
