@@ -5,7 +5,7 @@ self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim(
 // --- клик по уведомлению: фокус на чат или открыть его ---
 self.addEventListener('notificationclick', function (e) {
     e.notification.close();
-    var url = (e.notification.data && e.notification.data.url) || '/nnchat.html';
+    var url = (e.notification.data && e.notification.data.url) || '/nnchat/';
     e.waitUntil(
         self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
             for (var i = 0; i < list.length; i++) {
@@ -19,7 +19,7 @@ self.addEventListener('notificationclick', function (e) {
 
 // --- push от Supabase Edge Function ---
 self.addEventListener('push', function (event) {
-    var data = { title: 'NoName Chatter', body: 'Новое сообщение', url: '/nnchat.html', tag: 'nn-chat' };
+    var data = { title: 'NoName Chatter', body: 'Новое сообщение', url: '/nnchat/', tag: 'nn-chat' };
     try {
         if (event.data) {
             var incoming = event.data.json();
@@ -36,7 +36,7 @@ self.addEventListener('push', function (event) {
             badge: 'mascot.png',
             tag: data.tag || 'nn-chat',
             renotify: true,
-            data: { url: data.url || '/nnchat.html' }
+            data: { url: data.url || '/nnchat/' }
         })
     );
 });

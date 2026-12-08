@@ -4,7 +4,7 @@
 (function () {
     var SB_URL = "https://phqorijqnkngxbvsyqli.supabase.co";
     var SB_KEY = "sb_publishable_8WhmMVAwFrADpdKq-Dv9Vw_zhBXi3PC";
-    var SOUND = "sounds/unique-02-wood.wav";
+    var SOUND = "/sounds/unique-02-wood.wav";
 
     var myId = '';
     var toastEl = null;
@@ -27,7 +27,7 @@
         ov.innerHTML = '<div class="nn-donate-card">'
             + '<h3>NoName Chatter</h3>'
             + '<p>Мессенджер для Android — чат, друзья, группы. Устанавливается как обычное приложение.</p>'
-            + '<a class="donate-btn" href="NoNameChatter.apk" download>Скачать NoName Chatter</a>'
+            + '<a class="donate-btn" href="/NoNameChatter.apk" download>Скачать NoName Chatter</a>'
             + '<button class="close" id="nn-app-close">Закрыть</button>'
             + '</div>';
         document.body.appendChild(ov);
@@ -138,8 +138,8 @@
             if (window.Notification && Notification.permission === 'granted') {
                 var opts = {
                     body: text,
-                    icon: 'mascot.png',
-                    badge: 'mascot.png',
+                    icon: '/mascot.png',
+                    badge: '/mascot.png',
                     tag: 'nn-chat',
                     renotify: true,
                     silent: false

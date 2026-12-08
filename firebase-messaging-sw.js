@@ -18,7 +18,7 @@ messaging.onBackgroundMessage(function (payload) {
     const d = payload.data || {};
     self.registration.showNotification(n.title || 'NoName Chatter', {
         body: n.body || '',
-        icon: 'mascot.png',
+        icon: '/mascot.png',
         badge: 'mascot.png',
         data: { url: d.url || '/nnchat' }
     });
