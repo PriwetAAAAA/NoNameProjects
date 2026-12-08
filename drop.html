@@ -28,8 +28,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
-  background-attachment:fixed;
+  background:var(--bg);
   color:var(--text);
   font-family:var(--font);
   line-height:1.55;
@@ -44,12 +43,7 @@ body{
   border-bottom:1px solid var(--line-soft);
 }
 .brand{display:flex;align-items:center;gap:12px}
-.mark{
-  width:34px;height:34px;display:grid;place-items:center;
-  border:1px solid var(--line);border-radius:var(--r-sm);
-  color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.06em;
-  background:var(--surface);
-}
+.logo{display:block;width:auto;height:30px}
 .brand-name{font-weight:700;font-size:17px;letter-spacing:.01em}
 .brand-name em{font-style:normal;color:var(--accent)}
 .back{
@@ -184,8 +178,8 @@ footer a:hover{color:var(--text)}
 
 <header class="top">
   <div class="brand">
-    <span class="mark">ND</span>
-    <span class="brand-name">NoName <em>Drop</em></span>
+    <img class="logo" src="/logo-mascot.png" alt="NoName Projects" width="36" height="28">
+    <span class="brand-name">NoName <em>Projects</em></span>
   </div>
   <a class="back" href="/">← Проекты</a>
 </header>
