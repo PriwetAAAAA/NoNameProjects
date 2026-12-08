@@ -13,11 +13,11 @@
   --glass:rgba(18,22,40,.60);
   --glass-2:rgba(255,255,255,.04);
   --line:rgba(255,255,255,.08);
-  --line-neon:rgba(38,198,255,.55);
-  --cyan:#26C6FF;
-  --blue:#4D6BFF;
-  --violet:#8B3DFF;
-  --cta:linear-gradient(90deg,#26C6FF 0%,#4D6BFF 52%,#8B3DFF 100%);
+  --line-neon:rgba(62,143,176,.55);
+  --cyan:#7FC8E8;
+  --blue:#4A5EA8;
+  --violet:#6E3FA8;
+  --cta:linear-gradient(90deg,#3E8FB0 0%,#4A5EA8 52%,#6E3FA8 100%);
   --text:#F8FAFC;
   --text-dim:#94A3B8;
   --text-mute:#64748B;
@@ -38,9 +38,9 @@ body::before,body::after{
   content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(120px);
 }
 body::before{width:620px;height:620px;top:-260px;left:-220px;
-  background:radial-gradient(circle,rgba(29,78,216,.34),transparent 70%)}
+  background:radial-gradient(circle,rgba(32,80,143,.44),transparent 70%)}
 body::after{width:720px;height:720px;right:-280px;bottom:-320px;
-  background:radial-gradient(circle,rgba(124,58,237,.32),transparent 70%)}
+  background:radial-gradient(circle,rgba(75,46,140,.40),transparent 70%)}
 
 .top,main,footer{position:relative;z-index:1}
 
@@ -77,7 +77,7 @@ main{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 64px}
 .hero h1{
   margin:0 0 16px;font-size:clamp(30px,5.4vw,58px);line-height:1.05;
   letter-spacing:-.02em;font-weight:800;text-transform:uppercase;
-  text-shadow:0 0 44px rgba(77,107,255,.28);
+  text-shadow:0 0 44px rgba(74,94,168,.28);
 }
 .hero h1 .accent{
   background:var(--cta);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -94,19 +94,19 @@ main{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 64px}
   transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
 }
 .btn:hover{transform:translateY(-2px);border-color:var(--line-neon);
-  box-shadow:0 18px 40px rgba(38,198,255,.16)}
+  box-shadow:0 18px 40px rgba(62,143,176,.16)}
 .btn .k{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute)}
 .btn .l{font-size:14.5px;font-weight:600}
 .btn.solid{
   background:var(--cta);border:none;color:#fff;
-  box-shadow:0 12px 34px rgba(77,107,255,.4),0 0 26px rgba(139,61,255,.24);
+  box-shadow:0 12px 34px rgba(74,94,168,.4),0 0 26px rgba(110,63,168,.24);
 }
 .btn.solid .k{color:rgba(255,255,255,.72)}
-.btn.solid:hover{box-shadow:0 18px 46px rgba(77,107,255,.52),0 0 34px rgba(139,61,255,.32)}
+.btn.solid:hover{box-shadow:0 18px 46px rgba(74,94,168,.52),0 0 34px rgba(110,63,168,.32)}
 
 /* схема */
 .diagram{display:flex;justify-content:center;padding:clamp(30px,6vh,56px) 0}
-.diagram svg{width:min(520px,92vw);height:auto;display:block;filter:drop-shadow(0 0 26px rgba(38,198,255,.16))}
+.diagram svg{width:min(520px,92vw);height:auto;display:block;filter:drop-shadow(0 0 26px rgba(62,143,176,.16))}
 .diagram .body{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2}
 .diagram .hot{fill:none;stroke:url(#lineGrad);stroke-width:2.2}
 .diagram .dash{fill:none;stroke:url(#lineGrad);stroke-width:2;stroke-dasharray:5 6;opacity:.85}
@@ -127,7 +127,7 @@ h2{margin:0 0 22px;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em;font-w
   transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
 }
 .card:hover{border-color:var(--line-neon);transform:translateY(-2px);
-  box-shadow:0 16px 38px rgba(38,198,255,.14),inset 0 1px 0 rgba(255,255,255,.06)}
+  box-shadow:0 16px 38px rgba(62,143,176,.14),inset 0 1px 0 rgba(255,255,255,.06)}
 .card .num{font-size:11px;font-weight:700;letter-spacing:.14em;
   background:var(--cta);-webkit-background-clip:text;background-clip:text;color:transparent;
   margin-bottom:6px}
@@ -142,8 +142,8 @@ h2{margin:0 0 22px;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em;font-w
 }
 .step .n{
   flex-shrink:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
-  border:1px solid rgba(38,198,255,.45);color:var(--cyan);font-size:12.5px;font-weight:700;
-  box-shadow:0 0 18px rgba(38,198,255,.2);
+  border:1px solid rgba(62,143,176,.45);color:var(--cyan);font-size:12.5px;font-weight:700;
+  box-shadow:0 0 18px rgba(62,143,176,.2);
 }
 .step h3{margin:0 0 3px;font-size:15.5px;font-weight:650}
 .step p{margin:0;font-size:13px;color:var(--text-mute);line-height:1.5}
@@ -198,9 +198,9 @@ footer a:hover{color:var(--cyan)}
     <svg viewBox="0 0 520 300" role="img">
       <defs>
         <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#26C6FF"/>
-          <stop offset="0.55" stop-color="#4D6BFF"/>
-          <stop offset="1" stop-color="#8B3DFF"/>
+          <stop offset="0" stop-color="#3E8FB0"/>
+          <stop offset="0.55" stop-color="#4A5EA8"/>
+          <stop offset="1" stop-color="#6E3FA8"/>
         </linearGradient>
       </defs>
       <rect class="body" x="26" y="58" width="96" height="186" rx="16"/>
