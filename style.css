@@ -3615,3 +3615,20 @@ body.light-theme #landing .hero-orb2 { mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) {
     #landing .hero-orb2::before { display: none !important; }
 }
+
+/* ---------- убираем синюю обводку при тапе с телефона ---------- */
+* { -webkit-tap-highlight-color: transparent; }
+
+button, a, input, select, textarea, summary, [role="button"], [tabindex] {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+button:focus, a:focus, input:focus, select:focus, textarea:focus,
+button:active, a:active, [role="button"]:active {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* обводка остаётся только для управления с клавиатуры */
+:focus:not(:focus-visible) { outline: none !important; }
