@@ -179,6 +179,16 @@
                     <!-- Список будет заполняться динамически из таблицы profiles -->
                 </ul>
             </div>
+
+            <div class="profile-extra" style="margin-top:16px;padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7a8494;margin-bottom:10px">Активность</div>
+                <div id="nn-time-spent" style="font-size:13px;color:#e6eaf2;margin-bottom:14px">Проведено на сайте: —</div>
+
+                <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7a8494;margin-bottom:8px">Звук звонков</div>
+                <select id="nn-mic" style="width:100%;margin-bottom:8px;padding:9px 10px;border-radius:9px;background:#0e1116;color:#e6eaf2;border:1px solid #20242e"></select>
+                <select id="nn-out" style="width:100%;padding:9px 10px;border-radius:9px;background:#0e1116;color:#e6eaf2;border:1px solid #20242e"></select>
+            </div>
+
             <button id="logout-btn" class="btn-secondary">Выйти</button>
         </section>
     </main>
@@ -247,6 +257,37 @@
     };
     inp.click();
   });
+})();
+</script>
+<script>
+(function () {
+  // «проведено на сайте»
+  var el = document.getElementById('nn-time-spent');
+  if (el) {
+    var sec = parseFloat(localStorage.getItem('nn_time_total') || '0') || 0;
+    var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+    el.textContent = 'Проведено на сайте: ' + (h > 0 ? h + ' ч ' + m + ' мин' : m + ' мин');
+  }
+
+  // устройства звука для звонков
+  var mic = document.getElementById('nn-mic'), out = document.getElementById('nn-out');
+  function fill(sel, kind, storeKey, defText) {
+    if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    navigator.mediaDevices.enumerateDevices().then(function (list) {
+      sel.innerHTML = '<option value="">' + defText + '</option>';
+      list.filter(function (d) { return d.kind === kind; }).forEach(function (d, i) {
+        var o = document.createElement('option');
+        o.value = d.deviceId;
+        o.textContent = d.label || (kind === 'audioinput' ? 'Микрофон ' : 'Динамик ') + (i + 1);
+        sel.appendChild(o);
+      });
+      var saved = localStorage.getItem(storeKey);
+      if (saved) sel.value = saved;
+    }).catch(function () {});
+    sel.onchange = function () { localStorage.setItem(storeKey, sel.value); };
+  }
+  fill(mic, 'audioinput', 'nn_mic_id', 'По умолчанию — микрофон');
+  fill(out, 'audiooutput', 'nn_out_id', 'По умолчанию — динамики');
 })();
 </script>
 </html>
