@@ -1702,7 +1702,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         presence.subscribe(function (s) { if (s === 'SUBSCRIBED') presence.track({ id: myId, name: myName }); });
 
         // профиль
-        q(function () { return sb.from('profiles').upsert({ id: myId, name: myName, avatar: myAvatar, last_seen: new Date().toISOString() }); }).catch(function () {});
+        q(function () { return sb.from('profiles').upsert({ id: myId, name: myName, last_seen: new Date().toISOString() }); }).catch(function () {});
         setInterval(function () { q(function () { return sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', myId); }).catch(function () {}); }, 30000);
 
         // приглашения в реальном времени

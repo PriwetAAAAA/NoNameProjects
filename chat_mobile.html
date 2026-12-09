@@ -1202,7 +1202,7 @@ body.mobile-chat::before, body.mobile-chat::after {
         });
         presence.subscribe(function (s) { if (s === 'SUBSCRIBED') presence.track({ id: myId, name: myName }); });
 
-        q(function () { return sb.from('profiles').upsert({ id: myId, name: myName, avatar: myAvatar, last_seen: new Date().toISOString() }); }).catch(function () {});
+        q(function () { return sb.from('profiles').upsert({ id: myId, name: myName, last_seen: new Date().toISOString() }); }).catch(function () {});
         loadMyProfile();
 
         sb.channel('fr_' + Date.now()).on('postgres_changes', { event: '*', schema: 'public', table: 'friend_requests' }, function (p) { var r = p.new || p.old; if (r && r.to_id === myId) loadPending(); }).subscribe();
