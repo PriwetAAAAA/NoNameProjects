@@ -944,14 +944,14 @@ body.light-theme .push-hint { color: #5a6072 !important; }
     }
 
     function q(fn, tries) {
-        tries = tries || 2;
+        tries = tries || 4;
         function attempt(n) {
             return Promise.resolve().then(fn).then(function (res) {
                 if (res && res.error) throw res.error;
                 return res;
             }).catch(function (e) {
                 if (n >= tries) throw e;
-                return new Promise(function (r) { setTimeout(r, 700 * (n + 1)); }).then(function () { return attempt(n + 1); });
+                return new Promise(function (r) { setTimeout(r, 350 * Math.pow(2, n)); }).then(function () { return attempt(n + 1); });
             });
         }
         return attempt(0);

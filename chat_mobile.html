@@ -599,7 +599,7 @@ body.mobile-chat::before, body.mobile-chat::after {
     }
 
     function q(fn, tries) {
-        tries = tries || 2;
+        tries = tries || 4;
         function at(n) {
             return Promise.resolve().then(fn).then(function (r) { if (r && r.error) throw r.error; return r; })
                 .catch(function (e) { if (n >= tries) throw e; return new Promise(function (rs) { setTimeout(rs, 700 * (n + 1)); }).then(function () { return at(n + 1); }); });
