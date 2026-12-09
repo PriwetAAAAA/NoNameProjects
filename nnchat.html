@@ -390,6 +390,61 @@ body.light-theme .pending-item .nm { color: #101322; }
   .chat-input-bar .attach { width: 42px !important; min-width: 42px !important; min-height: 42px !important; }
 }
 
+
+
+/* ===== мобильная шапка: одна строка, только лого + круглая аватарка ===== */
+@media (max-width: 760px) {
+
+  header {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding: 6px 10px !important;
+    min-height: 52px !important;
+    height: auto !important;
+    border-radius: 12px !important;
+  }
+
+  /* логотип: только иконка */
+  header .logo-link { gap: 0 !important; }
+  header .logo-text { display: none !important; }
+  header .site-logo-img { width: 30px !important; height: 30px !important; }
+
+  /* центральная ссылка «Проекты» не нужна на телефоне */
+  header .header-center { display: none !important; }
+
+  /* правая часть: тема + аватар */
+  header .header-right { gap: 6px !important; margin-left: auto !important; }
+
+  #theme-toggle {
+    width: 36px !important; height: 36px !important; min-width: 36px !important;
+    padding: 0 !important; border-radius: 50% !important;
+    font-size: 0 !important;           /* прячем текст «Тема» */
+  }
+  #theme-toggle::before { content: '☾'; font-size: 16px !important; }
+
+  /* профиль — только круглая аватарка */
+  #profile-btn {
+    width: 38px !important; height: 38px !important;
+    min-width: 38px !important; padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+  #profile-btn span { display: none !important; }
+  #profile-btn img { width: 38px !important; height: 38px !important; border-radius: 50% !important; }
+
+  /* кнопка «Войти» — компактная */
+  #login-btn { height: 36px !important; padding: 0 12px !important; font-size: 13px !important; }
+}
+
+/* совсем узкие экраны */
+@media (max-width: 380px) {
+  header { padding: 5px 8px !important; min-height: 48px !important; }
+  #profile-btn, #profile-btn img { width: 34px !important; height: 34px !important; }
+  #theme-toggle { width: 32px !important; height: 32px !important; }
+}
+
 </style>
 
 <style>
