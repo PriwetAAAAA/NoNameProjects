@@ -4,15 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NoName Chatter</title>
-<link rel="icon" type="image/png" href="/mascot.png">
+<link rel="icon" type="image/png" href="/logo-mascot.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://phqorijqnkngxbvsyqli.supabase.co" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js" defer></script>
-<script src="/push.js" defer></script>
-<script src="/app.js" defer></script><script src="/notify.js" defer></script>
-<script src="/push-client.js" defer></script>
+<script src="/app.js" defer></script>
+<script>
+// тяжёлые модули (почта, push) — только после того, как чат уже открылся
+window.addEventListener('load', function () {
+  var load = function (src) {
+    var s = document.createElement('script');
+    s.src = src; s.async = true; document.body.appendChild(s);
+  };
+  setTimeout(function () {
+    load('/push.js');
+    load('/notify.js');
+    load('/push-client.js');
+  }, 1200);
+});
+</script>
+
 
 <style>
 /* ===== NoName Chatter ===== */
@@ -22,11 +34,8 @@ body.nnchat-page {
     display: flex; flex-direction: column;
     padding: 10px 16px 16px; gap: 12px; box-sizing: border-box;
     background: #05060f;
-    background-image:
-        radial-gradient(45% 35% at 12% 8%, rgba(77,124,255,.4), transparent 60%),
-        radial-gradient(40% 40% at 88% 22%, rgba(168,85,247,.36), transparent 62%),
-        radial-gradient(50% 45% at 50% 100%, rgba(34,211,238,.2), transparent 60%);
-    background-attachment: fixed;
+    background-image: none;
+    
 }
 body.nnchat-page header {
     flex-shrink: 0;
@@ -255,6 +264,35 @@ body.light-theme .profile-status { color: #6a7090 !important; }
 .crop-box { position: relative; width: 260px; height: 260px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; background: #05060f; cursor: grab; border: 2px solid rgba(168,85,247,.5); }
 .crop-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none !important; }
 .crop-zoom { width: 100%; margin: 0 0 14px; }
+
+
+/* ===== производительность: без дорогого стекла ===== */
+* { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+.nnchat-page, body.nnchat-page {
+    background-image: none !important;
+    background-attachment: scroll !important;
+}
+
+/* тяжёлые тени у больших панелей убираем */
+.nn-shell, .nn-side, .nn-chat, .nn-top, .nn-panel, .nn-card, .nn-composer {
+    box-shadow: none !important;
+}
+
+
+
+/* убираем тяжёлые размытые пятна на страницах чата */
+body.nnchat-page::before, body.nnchat-page::after,
+body.mobile-chat::before, body.mobile-chat::after {
+    display: none !important;
+}
+body.nnchat-page *, body.mobile-chat * {
+    filter: none !important;
+}
+
+/* прокрутка без «инерционных» перерисовок */
+.chat-msgs, .nn-msgs { will-change: auto !important; contain: content; }
+
 </style>
 
 <style>
@@ -1590,7 +1628,12 @@ body.light-theme .push-hint { color: #5a6072 !important; }
                 var b = document.getElementById('login-btn');
                 if (b) b.click();
             };
-            setInterval(function () { if (readMe()) location.reload(); }, 1500);
+            var tries = 0;
+            var gateTimer = setInterval(function () {
+                tries++;
+                if (readMe()) { clearInterval(gateTimer); location.reload(); return; }
+                if (tries > 40) clearInterval(gateTimer);   // хватит дёргать страницу
+            }, 2500);
             return;
         }
 
