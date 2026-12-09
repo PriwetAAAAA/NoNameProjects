@@ -428,7 +428,9 @@ button:focus, a:focus, input:focus { outline: none !important; }
 
 
 /* ===== производительность: без дорогого стекла ===== */
-* { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.mc-top, .mc-chat, .mc-sidebar, .chat-input-bar, .nn-top, .nn-chat, .nn-side, .nn-composer, .nn-panel {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
 
 .nnchat-page, body.nnchat-page {
     background-image: none !important;
@@ -447,12 +449,9 @@ body.nnchat-page::before, body.nnchat-page::after,
 body.mobile-chat::before, body.mobile-chat::after {
     display: none !important;
 }
-body.nnchat-page *, body.mobile-chat * {
-    filter: none !important;
-}
 
-/* прокрутка без «инерционных» перерисовок */
-.chat-msgs, .nn-msgs { will-change: auto !important; contain: content; }
+
+
 
 </style>
 </head>
