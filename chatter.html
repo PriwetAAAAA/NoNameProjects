@@ -271,9 +271,20 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   sendBtn.onclick = sendMessage;
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMessage(); });
 
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (!done) { done = true; reject(new Error('timeout')); }
+      }, ms || 7000);
+      promise.then(function (v) { if (!done) { done = true; clearTimeout(timer); resolve(v); } },
+                   function (e) { if (!done) { done = true; clearTimeout(timer); reject(e); } });
+    });
+  }
+
   function retry(fn, tries, delay) {
     tries = tries || 3; delay = delay || 700;
-    return fn().then(function (r) {
+    return withTimeout(fn(), 7000).then(function (r) {
       if (r && r.error) throw r.error;
       return r;
     }).catch(function (e) {
@@ -294,6 +305,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
           var otherName = f.a_id === me.id ? (f.b_name || f.b_id) : (f.a_name || f.a_id);
           return { id: otherId, name: otherName, online: false };
         });
+        try { localStorage.setItem('ch2_contacts', JSON.stringify(contacts)); } catch (e) {}
         if (!contacts.length) {
           peopleEl.innerHTML = '<div style="padding:16px;color:#6b7484;font-size:12.5px;line-height:1.5">' +
             'Список не загрузился. Проверь связь и обнови страницу.</div>';
@@ -329,6 +341,12 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
     sb = window.__nnSupabaseClient || window.supabase.createClient(SB_URL, SB_KEY);
 
     paintMe();
+
+    // контакты из кэша — сразу, не дожидаясь сети
+    try {
+      var cachedContacts = JSON.parse(localStorage.getItem('ch2_contacts') || '[]');
+      if (cachedContacts && cachedContacts.length) { contacts = cachedContacts; renderPeople(); }
+    } catch (e) {}
 
     // профиль пишем в фоне и не зависим от результата
     sb.from('ch_profiles')
