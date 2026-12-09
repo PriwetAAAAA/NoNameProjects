@@ -409,8 +409,18 @@ body.light-theme .pending-item .nm { color: #101322; }
   header .logo-text { display: none !important; }
   header .site-logo-img { width: 30px !important; height: 30px !important; }
 
-  /* центральная ссылка «Проекты» не нужна на телефоне */
-  header .header-center { display: none !important; }
+  /* «Проекты» остаётся, но компактно */
+  header .header-center {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 4px !important;
+  }
+  header .header-center .nav-link {
+    font-size: 12.5px !important;
+    padding: 6px 10px !important;
+    white-space: nowrap !important;
+    border-radius: 8px !important;
+  }
 
   /* правая часть: тема + аватар */
   header .header-right { gap: 6px !important; margin-left: auto !important; }
