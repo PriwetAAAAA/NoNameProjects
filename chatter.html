@@ -200,23 +200,23 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
   function scrollBottom() { msgs.scrollTop = msgs.scrollHeight; }
 
-  // находим или создаём личный диалог
+  // диалог создаётся идемпотентно: повторный вызов не даёт 409
   function ensureConversation(peerId) {
     var key = dmKey(me.id, peerId);
-    return sb.from('ch_conversations').select('id,dm_key').eq('dm_key', key).maybeSingle()
-      .then(function (r) {
-        if (r.data && r.data.id) return r.data.id;
-        return sb.from('ch_conversations')
-          .insert([{ kind: 'dm', dm_key: key, created_by: me.id }])
-          .select('id').single()
-          .then(function (ins) {
-            var id = ins.data.id;
-            return sb.from('ch_members').insert([
-              { conversation_id: id, user_id: me.id },
-              { conversation_id: id, user_id: peerId }
-            ]).then(function () { return id; });
-          });
-      });
+
+    return retry(function () {
+      return sb.from('ch_conversations')
+        .upsert([{ kind: 'dm', dm_key: key, created_by: me.id }], { onConflict: 'dm_key' })
+        .select('id').single();
+    }).then(function (res) {
+      var id = res.data.id;
+      return retry(function () {
+        return sb.from('ch_members').upsert([
+          { conversation_id: id, user_id: me.id },
+          { conversation_id: id, user_id: peerId }
+        ], { onConflict: 'conversation_id,user_id', ignoreDuplicates: true });
+      }).then(function () { return id; });
+    });
   }
 
   function openChat(p) {
@@ -235,8 +235,10 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
     ensureConversation(p.id).then(function (convId) {
       current.convId = convId;
-      return sb.from('ch_messages').select('*').eq('conversation_id', convId)
-        .order('id', { ascending: true }).limit(200);
+      return retry(function () {
+        return sb.from('ch_messages').select('*').eq('conversation_id', convId)
+          .order('id', { ascending: true }).limit(200);
+      });
     }).then(function (r) {
       var list = r.data || [];
       msgs.innerHTML = '';
