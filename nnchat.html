@@ -1059,18 +1059,26 @@ body.light-theme .push-hint { color: #5a6072 !important; }
 
     function acceptReq(p) {
         var a = [myId, p.from_id].sort();
-        q(function () { return sb.from('friend_requests').update({ status: 'accepted' }).eq('id', p.id); })
-            .then(function () {
-                return q(function () {
-                    return sb.from('friendships').upsert([{
-                        a_id: a[0], b_id: a[1],
-                        a_name: a[0] === myId ? myName : (p.from_name || p.from_id),
-                        b_name: a[1] === myId ? myName : (p.from_name || p.from_id)
-                    }], { onConflict: 'a_id,b_id', ignoreDuplicates: true });
-                });
-            })
-            .then(function () { loadFriends(); loadPending(); })
-            .catch(function (e) { console.warn('accept', e); loadFriends(); loadPending(); });
+
+        // 1) сначала дружба: обычный insert, дубликат (23505) не считаем ошибкой
+        q(function () {
+            return sb.from('friendships').insert([{
+                a_id: a[0], b_id: a[1],
+                a_name: a[0] === myId ? myName : (p.from_name || p.from_id),
+                b_name: a[1] === myId ? myName : (p.from_name || p.from_id)
+            }]);
+        }).catch(function (e) {
+            var code = e && (e.code || e.status);
+            if (code && String(code) !== '23505') console.warn('friendship', e);
+        })
+        // 2) заявку помечаем принятой
+        .then(function () {
+            return q(function () {
+                return sb.from('friend_requests').update({ status: 'accepted' }).eq('id', p.id);
+            }).catch(function (e) { console.warn('request', e); });
+        })
+        // 3) обновляем списки
+        .then(function () { loadFriends(); loadPending(); });
     }
 
     function rejectReq(p) {
