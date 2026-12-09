@@ -821,6 +821,7 @@ function createProfileModal() {
                 <select id="profile-modal-mic" style="width:100%;margin-bottom:8px;padding:9px 10px;border-radius:9px;background:#0e1116;color:#e6eaf2;border:1px solid #20242e"></select>
                 <select id="profile-modal-out" style="width:100%;padding:9px 10px;border-radius:9px;background:#0e1116;color:#e6eaf2;border:1px solid #20242e"></select>
             </div>
+            <button type="button" id="pm-bg-btn" title="Фон профиля">◐</button>
             <button type="button" id="profile-modal-logout" class="profile-modal-logout">Выйти из аккаунта</button>
         </div>
     `;
