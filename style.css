@@ -3877,3 +3877,14 @@ body.light-theme #profile-modal.pm-bg-3::before { opacity: .32; }
   background: rgba(255,255,255,.06); color: #e6eaf2; cursor: pointer; font-size: 13px; line-height: 1;
 }
 body.light-theme #pm-bg-btn { background: #f3f4fb; color: #101322; border-color: rgba(17,24,39,.12); }
+
+/* фон по умолчанию, даже если класс не выставлен */
+#profile-modal::before, .profile-modal::before {
+    content: ''; position: absolute; inset: -30%; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(38% 30% at 18% 12%, rgba(124,58,237,.50), transparent 70%),
+      radial-gradient(40% 34% at 86% 22%, rgba(79,124,255,.38), transparent 72%);
+    opacity: .85;
+}
+#profile-modal > *, .profile-modal > * { position: relative; z-index: 1; }
+body.light-theme #profile-modal::before, body.light-theme .profile-modal::before { opacity: .35; }
