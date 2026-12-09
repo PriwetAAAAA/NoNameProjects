@@ -309,10 +309,16 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
     sb = window.__nnSupabaseClient || window.supabase.createClient(SB_URL, SB_KEY);
 
-    sb.from('ch_profiles').upsert([{ id: me.id, display_name: me.name, last_seen: new Date().toISOString() }], { onConflict: 'id' })
-      .then(function () {
-        paintMe(); loadContacts(); trackPresence();
-      });
+    paintMe();
+
+    // профиль пишем в фоне и не зависим от результата
+    sb.from('ch_profiles')
+      .upsert([{ id: me.id, display_name: me.name, last_seen: new Date().toISOString() }], { onConflict: 'id' })
+      .then(function (r) { if (r && r.error) console.warn('profile', r.error.message); })
+      .catch(function (e) { console.warn('profile', e && e.message); });
+
+    loadContacts().catch(function (e) { console.warn('contacts', e && e.message); });
+    trackPresence();
 
     $('gateBtn').onclick = function () { location.href = '/'; };
     $('burger').onclick = function () { document.body.classList.toggle('list'); };
