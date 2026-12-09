@@ -1192,13 +1192,27 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         try { return JSON.parse(localStorage.getItem(mcKey(conv)) || '[]'); } catch (_) { return []; }
     }
 
+    function setLoading(on) {
+        var el = document.getElementById('nn-loading');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'nn-loading';
+            el.style.cssText = 'color:#6b7484;font-size:12.5px;text-align:center;padding:10px 0';
+            el.textContent = 'Подгрузка сообщений…';
+            msgs.appendChild(el);
+        }
+        el.style.display = on ? '' : 'none';
+    }
+
     function loadMessages(conv) {
+        setLoading(true);
         var cached = mcLoad(conv);
         if (cached.length) { cached.forEach(addMessage); scrollBottom(); }
 
         q(function () { return sb.from('dm_messages').select('*').eq('conv', conv).order('created_at', { ascending: true }).limit(200); })
             .then(function (res) {
                 var fresh = res.data || [];
+                setLoading(false);
                 (fresh).forEach(addMessage);
                 mcSave(conv, fresh);
                 if (!msgs.children.length) { var e = document.createElement('div'); e.className = 'chat-empty'; e.textContent = 'Напиши первым!'; msgs.appendChild(e); }
