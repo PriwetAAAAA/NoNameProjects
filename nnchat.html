@@ -853,7 +853,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
     </div>
 
     <!-- ГЕЙТ: нужен аккаунт -->
-    <div class="nl-modal show" id="loginGate">
+    <div class="nl-modal" id="loginGate">
         <div class="nl-card">
             <h3>Нужен аккаунт</h3>
             <p>Чтобы пользоваться чатом, войди в аккаунт NoName. Пароль видят только ты — другим он не отображается.</p>
@@ -1801,6 +1801,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         if (!window.supabase) { setTimeout(boot, 120); return; }
 
         if (!readMe()) {
+            $('loginGate').classList.add('show');
             $('loginGateBtn').onclick = function () {
                 var b = document.getElementById('login-btn');
                 if (b) b.click();
