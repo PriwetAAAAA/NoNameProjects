@@ -126,35 +126,70 @@
         </section>
     </main>
 <script>
-document.addEventListener('click', function (e) {
+// аватарка профиля: просмотр + смена (сжатие и сохранение как в чате)
+(function () {
+  function compress(file) {
+    return new Promise(function (resolve) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, 256 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k);
+        c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(''); };
+      img.src = url;
+    });
+  }
+
+  function me() {
+    try { var u = JSON.parse(localStorage.getItem('steam_user') || 'null'); return u && (u.id || u.name); } catch (e) { return null; }
+  }
+
+  document.addEventListener('click', function (e) {
     var img = e.target.closest ? e.target.closest('#avatar') : null;
     if (img && img.src) {
-        var ov = document.createElement('div');
-        ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(5,6,10,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
-        var pic = document.createElement('img');
-        pic.src = img.src;
-        pic.style.cssText = 'max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6)';
-        ov.appendChild(pic);
-        ov.onclick = function () { ov.remove(); };
-        document.body.appendChild(ov);
-        return;
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(5,6,10,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
+      var pic = document.createElement('img');
+      pic.src = img.src;
+      pic.style.cssText = 'max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6)';
+      ov.appendChild(pic); ov.onclick = function () { ov.remove(); };
+      document.body.appendChild(ov);
+      return;
     }
+
     var pen = e.target.closest ? e.target.closest('#avatar-edit') : null;
-    if (pen) {
-        var inp = document.createElement('input');
-        inp.type = 'file'; inp.accept = 'image/*';
-        inp.onchange = function () {
-            var f = inp.files && inp.files[0]; if (!f) return;
-            var r = new FileReader();
-            r.onload = function () {
-                var a = document.getElementById('avatar'); if (a) a.src = r.result;
-                try { var u = JSON.parse(localStorage.getItem('steam_user') || 'null');
-                      if (u) { u.avatar = r.result; localStorage.setItem('steam_user', JSON.stringify(u)); } } catch (_) {}
-            };
-            r.readAsDataURL(f);
-        };
-        inp.click();
-    }
-});
+    if (!pen) return;
+
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+
+      compress(f).then(function (dataUrl) {
+        if (!dataUrl) return;
+        var a = document.getElementById('avatar');
+        if (a) a.src = dataUrl;
+
+        try {
+          var u = JSON.parse(localStorage.getItem('steam_user') || 'null');
+          if (u) { u.avatar = dataUrl; localStorage.setItem('steam_user', JSON.stringify(u)); }
+        } catch (_) {}
+
+        var id = me(), sb = window.__nnSupabaseClient;
+        if (id && sb) {
+          sb.from('profiles').upsert([{ id: id, name: id, avatar: dataUrl }], { onConflict: 'id' })
+            .then(function (r) { if (r && r.error) console.warn('avatar save', r.error.message); })
+            .catch(function (err) { console.warn('avatar save', err && err.message); });
+        }
+      });
+    };
+    inp.click();
+  });
+})();
 </script>
 </html>
