@@ -149,12 +149,12 @@ function updateAuthUI() {
     // Принудительная установка цветов для светлой темы (через JS)
     if (body.classList.contains('light-theme')) {
         if (loginBtn) {
-            loginBtn.style.setProperty('background-color', '#fdf5e6', 'important');
+            loginBtn.style.setProperty('background-color', '#ffffff', 'important');
             loginBtn.style.setProperty('color', '#07080b', 'important');
             loginBtn.style.setProperty('border', '1px solid rgba(0, 0, 0, 0.1)', 'important');
         }
         if (profileBtn) {
-            profileBtn.style.setProperty('background-color', '#fdf5e6', 'important');
+            profileBtn.style.setProperty('background-color', '#ffffff', 'important');
             profileBtn.style.setProperty('color', '#07080b', 'important');
             profileBtn.style.setProperty('border', '1px solid rgba(0, 0, 0, 0.1)', 'important');
         }
