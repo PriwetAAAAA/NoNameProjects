@@ -1975,6 +1975,15 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         $('profStatus').textContent = onlineIds[userId] ? 'В сети' : 'Не в сети';
         $('profStatus').className = 'profile-status' + (onlineIds[userId] ? ' live' : '');
         $('profWrite').onclick = function () { closeModal('profileModal'); };
+
+        // клик по аватарке — тот же просмотрщик, что для фото
+        if ($('profAv')) {
+            $('profAv').style.cursor = 'pointer';
+            $('profAv').onclick = function () {
+                var src = avatars[userId];
+                if (src) openLightbox(src, (fallbackName || userId) + ' — аватар');
+            };
+        }
         openModal('profileModal');
         q(function () { return sb.from('profiles').select('*').eq('id', userId).maybeSingle(); })
             .then(function (res) {
