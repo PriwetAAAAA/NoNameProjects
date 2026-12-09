@@ -845,15 +845,21 @@ body.mobile-chat::before, body.mobile-chat::after {
             file = await compressImage(file, 1600, 0.82);
             var safe = file.name.replace(/[^A-Za-z0-9_.\-]/g, '_');
             var path = safeSeg(myId) + '/' + Date.now() + '_' + safe;
-            var up = await sb.storage.from('chat-files').upload(path, file, { upsert: true });
-            if (up.error) throw up.error;
+            // 3 попытки: соединение часто рвётся на середине
+            var up = null;
+            for (var attempt = 1; attempt <= 3; attempt++) {
+                up = await sb.storage.from('chat-files').upload(path, file, { upsert: true });
+                if (!up.error) break;
+                await new Promise(function (r) { setTimeout(r, 600 * attempt); });
+            }
+            if (up && up.error) throw up.error;
             var pub = sb.storage.from('chat-files').getPublicUrl(path);
             var url = pub.data.publicUrl;
             await q(function () {
                 return sb.from('dm_messages').insert([{ conv: convNow, sender_id: myId, sender_name: myName, content: '[[FILE]]' + url + '|' + file.name }]);
             });
         } catch (e) {
-            alert('Ошибка загрузки: ' + (e.message || e));
+            alert('Не удалось отправить файл. Проверь связь и попробуй ещё раз.' + (e && e.message ? ' (' + e.message + ')' : ''));
         }
     }
 
