@@ -1981,7 +1981,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
             $('profAv').style.cursor = 'pointer';
             $('profAv').onclick = function () {
                 var src = avatars[userId];
-                if (src) openLightbox(src, (fallbackName || userId) + ' — аватар');
+                if (src && window.nnLightbox) window.nnLightbox(src, (fallbackName || userId) + ' — аватар');
             };
         }
         openModal('profileModal');
@@ -2171,6 +2171,9 @@ body.light-theme .push-hint { color: #5a6072 !important; }
             }
         }
     }, true);
+
+    // даём доступ остальному коду (профиль, аватарки)
+    window.nnLightbox = open;
 })();
 </script>
 </body>
