@@ -865,6 +865,23 @@ body.mobile-chat::before, body.mobile-chat::after {
                 return sb.from('dm_messages').insert([{ conv: convNow, sender_id: myId, sender_name: myName, content: '[[FILE]]' + url + '|' + file.name }]);
             });
         } catch (e) {
+            // запасной путь: небольшое фото отправляем прямо в сообщении (data URL),
+            // это один запрос к базе и он проходит даже когда хранилище недоступно
+            try {
+                if (file && file.size && file.size <= 400 * 1024 && /^image\//i.test(file.type || '')) {
+                    var dataUrl = await new Promise(function (res, rej) {
+                        var fr = new FileReader();
+                        fr.onload = function () { res(fr.result); };
+                        fr.onerror = rej;
+                        fr.readAsDataURL(file);
+                    });
+                    await q(function () {
+                        return sb.from('dm_messages').insert([{ conv: convNow, sender_id: myId, sender_name: myName, content: '[[FILE]]' + dataUrl + '|' + file.name }]);
+                    });
+                    return;
+                }
+            } catch (_) {}
+
             alert('Не удалось отправить файл. Проверь связь и попробуй ещё раз.' + (e && e.message ? ' (' + e.message + ')' : ''));
         }
     }
