@@ -302,6 +302,20 @@ body.mobile-chat::before, body.mobile-chat::after {
 .file-ph-txt { font-size: 13px; color: #8a93a6; word-break: break-all; }
 .file-link { display: inline-flex; align-items: center; gap: 9px; }
 
+
+
+/* плашка битого файла наследует цвет пузыря */
+.bubble .file-ph-ic { background: rgba(255,255,255,.16); color: inherit; }
+.bubble .file-ph-txt { color: inherit; opacity: .9; }
+.msg.other .file-ph-ic { background: rgba(255,255,255,.06); }
+.msg.other .file-ph-txt { color: #8a93a6; opacity: 1; }
+
+/* лайтбокс: не растягивать и аккуратно центрировать */
+.nn-lb-img { max-width: 92vw !important; max-height: 78vh !important; width: auto !important;
+  height: auto !important; object-fit: contain !important; border-radius: 10px; }
+.nn-lb-stage { display: flex; align-items: center; justify-content: center; }
+.nn-lb-ph { color: #8a93a6; font-size: 14px; text-align: center; padding: 30px; }
+
 </style>
 
 <style>
@@ -1844,7 +1858,22 @@ body.light-theme .push-hint { color: #5a6072 !important; }
     }
     function open(url, name) {
         var o = ensure();
-        o.querySelector('.nn-lb-img').src = url;
+        var img = o.querySelector('.nn-lb-img');
+        var stage = o.querySelector('.nn-lb-stage');
+
+        Array.prototype.slice.call(stage.querySelectorAll('.nn-lb-ph')).forEach(function (n) { n.remove(); });
+        img.style.display = '';
+        img.onerror = function () {
+            img.style.display = 'none';
+            if (!stage.querySelector('.nn-lb-ph')) {
+                var ph = document.createElement('div');
+                ph.className = 'nn-lb-ph';
+                ph.textContent = 'Файл недоступен — не удалось открыть';
+                stage.appendChild(ph);
+            }
+        };
+        img.onload = function () { img.style.display = ''; };
+        img.src = url;
         o.querySelector('.nn-lb-name').textContent = name || '';
         var dl = o.querySelector('.nn-lb-dl');
         dl.href = url;
