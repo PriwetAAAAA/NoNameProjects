@@ -1968,6 +1968,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
 
     // ---------- ПРОФИЛЬ ----------
     function openProfile(userId, fallbackName) {
+        window.__profUser = userId;
         var av0 = avatars[userId];
         if (av0) $('profAv').innerHTML = '<img class="av-img" src="' + av0 + '" alt="">';
         else $('profAv').textContent = initial(fallbackName);
@@ -2076,7 +2077,21 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         $('settingsCancel').onclick = function () { closeModal('settingsModal'); };
         $('micSelect').onchange = function () { selectedMic = this.value; localStorage.setItem('nn_mic', selectedMic); };
         $('speakerSelect').onchange = function () { selectedSpeaker = this.value; localStorage.setItem('nn_speaker', selectedSpeaker); };
-        $('avPick').onclick = pickAvatar;
+        
+        // клики по аватаркам: одна точка входа, не зависит от порядка инициализации
+        document.addEventListener('click', function (e) {
+            var profAv = e.target.closest ? e.target.closest('#profAv') : null;
+            if (profAv) {
+                var uid = window.__profUser || '';
+                var url = avatars[uid];
+                if (url && window.nnLightbox) { window.nnLightbox(url, uid + ' — аватар'); }
+                return;
+            }
+            var myAv = e.target.closest ? e.target.closest('#avPreview') : null;
+            if (myAv && typeof avatarMenu === 'function') { avatarMenu(); }
+        }, true);
+
+$('avPick').onclick = pickAvatar;
         if ($('avPreview')) {
             $('avPreview').style.cursor = 'pointer';
             $('avPreview').onclick = avatarMenu;
