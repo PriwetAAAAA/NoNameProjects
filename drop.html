@@ -147,6 +147,31 @@ button:active, a:active, [role="button"]:active {
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* кнопка «⋯» и окно других платформ */
+.cta-more { position: relative; display: inline-flex; }
+.btn-more {
+  width: 52px; height: 52px; border-radius: var(--r-md);
+  background: var(--panel); color: var(--text); font-size: 20px; line-height: 1;
+  border: none; cursor: pointer; transition: background .2s var(--ease);
+}
+.btn-more:hover { background: var(--panel-2); }
+.plat-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;
+  min-width: 190px; padding: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: 0 18px 44px rgba(0,0,0,.5);
+  display: none; flex-direction: column; gap: 6px;
+}
+.plat-pop.open { display: flex; }
+.plat-pop button {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 9px; border: none; cursor: pointer;
+  background: transparent; color: var(--text); font: inherit; font-size: 13.5px; text-align: left;
+}
+.plat-pop button:hover { background: var(--panel-2); }
+.plat-pop .soon { font-size: 11px; color: var(--mute); margin-left: auto; }
+
 </style>
 </head>
 <body>
@@ -174,6 +199,18 @@ button:active, a:active, [role="button"]:active {
         <span class="k">Android</span>
         <span class="l">Скачать для телефона</span>
       </a>
+
+      <div class="cta-more">
+        <button class="btn-more" id="moreBtn" type="button" aria-label="Другие платформы">⋯</button>
+        <div class="plat-pop" id="morePop">
+          <button type="button" data-plat="linux">
+            <span>Linux</span><span class="soon">скоро</span>
+          </button>
+          <button type="button" data-plat="mac">
+            <span>Apple Mac</span><span class="soon">скоро</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -250,5 +287,21 @@ button:active, a:active, [role="button"]:active {
   NoName Projects · <a href="/">на главную</a>
 </footer>
 
+<script>
+(function () {
+  var btn = document.getElementById('moreBtn');
+  var pop = document.getElementById('morePop');
+  if (!btn || !pop) return;
+  btn.onclick = function (e) { e.stopPropagation(); pop.classList.toggle('open'); };
+  document.addEventListener('click', function () { pop.classList.remove('open'); });
+  pop.querySelectorAll('button').forEach(function (b) {
+    b.onclick = function (e) {
+      e.stopPropagation();
+      pop.classList.remove('open');
+      alert('Сборка для ' + (b.dataset.plat === 'linux' ? 'Linux' : 'Mac') + ' ещё в работе.');
+    };
+  });
+})();
+</script>
 </body>
 </html>
