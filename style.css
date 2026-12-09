@@ -3839,3 +3839,21 @@ html body.light-theme #profile-btn span {
     white-space: nowrap !important;
 }
 
+/* ===== эмбиент-фон карточки профиля ===== */
+.profile-modal {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.profile-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 12% 0%, rgba(124,58,237,.38), transparent 70%),
+    radial-gradient(60% 45% at 92% 8%, rgba(79,124,255,.30), transparent 72%);
+}
+.profile-modal > * { position: relative; z-index: 1; }
+body.light-theme .profile-modal::before { opacity: .45; }

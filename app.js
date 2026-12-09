@@ -833,9 +833,14 @@ function createProfileModal() {
 function fillAudioSelect(id, kind, storeKey, defText) {
     const sel = document.getElementById(id);
     if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
-    navigator.mediaDevices.enumerateDevices().then(function (list) {
-        sel.innerHTML = '<option value="">' + defText + '</option>';
-        list.filter(function (d) { return d.kind === kind; }).forEach(function (d, i) {
+    function paint(list) {
+        const items = (list || []).filter(function (d) { return d.kind === kind; });
+        sel.innerHTML = '';
+        const def = document.createElement('option');
+        def.value = '';
+        def.textContent = items.length ? defText : 'Нет доступа — нажми, чтобы разрешить';
+        sel.appendChild(def);
+        items.forEach(function (d, i) {
             const o = document.createElement('option');
             o.value = d.deviceId;
             o.textContent = d.label || ((kind === 'audioinput' ? 'Микрофон ' : 'Динамик ') + (i + 1));
@@ -843,7 +848,20 @@ function fillAudioSelect(id, kind, storeKey, defText) {
         });
         const saved = localStorage.getItem(storeKey);
         if (saved) sel.value = saved;
-    }).catch(function () {});
+    }
+
+    navigator.mediaDevices.enumerateDevices().then(paint).catch(function () { paint([]); });
+
+    // если названий нет — по клику просим доступ и перечитываем
+    sel.addEventListener('focus', function once() {
+        sel.removeEventListener('focus', once);
+        navigator.mediaDevices.getUserMedia({ audio: true })
+            .then(function (st) {
+                st.getTracks().forEach(function (t) { t.stop(); });
+                return navigator.mediaDevices.enumerateDevices();
+            })
+            .then(paint).catch(function () {});
+    });
     sel.onchange = function () { localStorage.setItem(storeKey, sel.value); };
 }
 
