@@ -816,6 +816,11 @@ function createProfileModal() {
                     <button type="button" id="profile-modal-time-hide" class="profile-modal-eye" title="Скрыть время" aria-label="Скрыть время">🙈</button>
                 </div>
             </div>
+            <div class="profile-modal-section">
+                <h3 class="profile-modal-section-title">Звук звонков</h3>
+                <select id="profile-modal-mic" style="width:100%;margin-bottom:8px;padding:9px 10px;border-radius:9px;background:#0e1116;color:#e6eaf2;border:1px solid #20242e"></select>
+                <select id="profile-modal-out" style="width:100%;padding:9px 10px;border-radius:9px;background:#0e1116;color:#e6eaf2;border:1px solid #20242e"></select>
+            </div>
             <button type="button" id="profile-modal-logout" class="profile-modal-logout">Выйти из аккаунта</button>
         </div>
     `;
