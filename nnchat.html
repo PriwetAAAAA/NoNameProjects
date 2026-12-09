@@ -12,14 +12,6 @@
 <script defer>window.addEventListener("load",function(){setTimeout(function(){if(!window.supabase){var s=document.createElement("script");s.src="/supabase.min.js";s.async=true;document.head.appendChild(s);}},3000);});</script>
 <script src="/app.js" defer></script>
 <script>
-// кэш статики: второе открытие чата — почти мгновенное
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/nn-sw.js').catch(function () {});
-  });
-}
-</script>
-<script>
 // тяжёлые модули (почта, push) — только после того, как чат уже открылся
 window.addEventListener('load', function () {
   var load = function (src) {
