@@ -3781,3 +3781,60 @@ html body.light-theme #profile-btn span {
     text-overflow: ellipsis !important;
     white-space: nowrap !important;
 }
+
+/* ===== кнопка профиля: светлая = копия тёмной, только цвета ===== */
+body.light-theme #profile-btn,
+html body.light-theme #profile-btn,
+html body.light-theme header #profile-btn,
+html body.light-theme header .header-right #profile-btn,
+html body.light-theme header .header-right a#profile-btn,
+html body.light-theme a#profile-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 4px 14px 4px 4px !important;
+    border-radius: 100px !important;          /* как в тёмной */
+    border: 1px solid rgba(15, 23, 42, .10) !important;
+    background: rgba(15, 23, 42, .04) !important;
+    background-color: rgba(15, 23, 42, .04) !important;
+    color: #101322 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out !important;
+}
+
+/* ховер — та же фиолетовая подсветка, что в тёмной */
+body.light-theme #profile-btn:hover,
+html body.light-theme #profile-btn:hover,
+html body.light-theme header #profile-btn:hover,
+html body.light-theme header .header-right #profile-btn:hover,
+html body.light-theme a#profile-btn:hover {
+    background: rgba(138, 92, 246, .09) !important;
+    background-color: rgba(138, 92, 246, .09) !important;
+    border-color: rgba(138, 92, 246, .45) !important;
+    box-shadow: 0 0 12px rgba(138, 92, 246, .18) !important;
+    color: #101322 !important;
+}
+
+body.light-theme #profile-btn img,
+html body.light-theme #profile-btn img {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 0 !important;
+    background: #eef0f7 !important;
+    box-shadow: none !important;
+}
+
+body.light-theme #profile-btn span,
+html body.light-theme #profile-btn span {
+    font-size: .9rem !important;
+    font-weight: 500 !important;
+    color: #101322 !important;
+    max-width: 120px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
