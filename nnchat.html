@@ -1731,6 +1731,49 @@ body.light-theme .push-hint { color: #5a6072 !important; }
             }).catch(function () {});
     }
 
+
+    // клик по своей аватарке: посмотреть или изменить
+    function avatarMenu() {
+        var old = document.getElementById('nn-av-menu');
+        if (old) { old.remove(); return; }
+
+        var mine = avatars[myId] || '';
+        var m = document.createElement('div');
+        m.id = 'nn-av-menu';
+        m.style.cssText = 'position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:300;'
+            + 'display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;'
+            + 'background:rgba(20,23,30,.98);border:1px solid rgba(255,255,255,.12);'
+            + 'box-shadow:0 16px 40px rgba(0,0,0,.6);min-width:180px';
+
+        function item(text, fn) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = text;
+            b.style.cssText = 'text-align:left;padding:9px 12px;border-radius:8px;border:none;'
+                + 'background:transparent;color:#e6eaf2;font-size:13.5px;cursor:pointer';
+            b.onmouseenter = function () { b.style.background = 'rgba(255,255,255,.08)'; };
+            b.onmouseleave = function () { b.style.background = 'transparent'; };
+            b.onclick = function () { m.remove(); fn(); };
+            return b;
+        }
+
+        m.appendChild(item('Посмотреть', function () {
+            if (mine) { window.open(mine, '_blank'); }
+        }));
+        m.appendChild(item('Изменить', function () { pickAvatar(); }));
+        document.body.appendChild(m);
+
+        setTimeout(function () {
+            document.addEventListener('click', function onDoc(e) {
+                if (!e.target.closest('#nn-av-menu') && !e.target.closest('#avPreview')) {
+                    var el = document.getElementById('nn-av-menu');
+                    if (el) el.remove();
+                    document.removeEventListener('click', onDoc);
+                }
+            });
+        }, 0);
+    }
+
     function pickAvatar() {
         var inp = document.createElement('input');
         inp.type = 'file'; inp.accept = 'image/*';
@@ -2025,6 +2068,10 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         $('micSelect').onchange = function () { selectedMic = this.value; localStorage.setItem('nn_mic', selectedMic); };
         $('speakerSelect').onchange = function () { selectedSpeaker = this.value; localStorage.setItem('nn_speaker', selectedSpeaker); };
         $('avPick').onclick = pickAvatar;
+        if ($('avPreview')) {
+            $('avPreview').style.cursor = 'pointer';
+            $('avPreview').onclick = avatarMenu;
+        }
         $('hideTime').onchange = function () { localStorage.setItem('nn_hide_time', this.checked ? '1' : '0'); updateTimeSpent(); };
         $('deleteChatBtn').onclick = deleteChat;
         $('createGroupBtn').onclick = createGroup;
