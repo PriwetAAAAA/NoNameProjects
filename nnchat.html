@@ -1180,10 +1180,27 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         loadMessages(current.key);
     }
 
+
+    // мгновенная отрисовка из кэша, сеть догружается следом
+    function mcKey(conv) { return 'nn_msgs_' + conv; }
+
+    function mcSave(conv, list) {
+        try { localStorage.setItem(mcKey(conv), JSON.stringify((list || []).slice(-60))); } catch (_) {}
+    }
+
+    function mcLoad(conv) {
+        try { return JSON.parse(localStorage.getItem(mcKey(conv)) || '[]'); } catch (_) { return []; }
+    }
+
     function loadMessages(conv) {
+        var cached = mcLoad(conv);
+        if (cached.length) { cached.forEach(addMessage); scrollBottom(); }
+
         q(function () { return sb.from('dm_messages').select('*').eq('conv', conv).order('created_at', { ascending: true }).limit(200); })
             .then(function (res) {
-                (res.data || []).forEach(addMessage);
+                var fresh = res.data || [];
+                (fresh).forEach(addMessage);
+                mcSave(conv, fresh);
                 if (!msgs.children.length) { var e = document.createElement('div'); e.className = 'chat-empty'; e.textContent = 'Напиши первым!'; msgs.appendChild(e); }
                 scrollBottom();
             }).catch(function () {});
@@ -1669,7 +1686,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         }
 
         $('loginGate').classList.remove('show');
-        sb = window.supabase.createClient(SB_URL, SB_KEY);
+        sb = window.__nnSupabaseClient || window.supabase.createClient(SB_URL, SB_KEY);
         window.__nnChatCurrentConv = null;
         if (window.emailjs && EMAILJS.publicKey) { try { window.emailjs.init({ publicKey: EMAILJS.publicKey }); } catch (_) {} }
 
