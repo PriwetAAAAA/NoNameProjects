@@ -827,6 +827,25 @@ function createProfileModal() {
     document.body.appendChild(overlay);
 }
 
+
+// список устройств звука для звонков
+function fillAudioSelect(id, kind, storeKey, defText) {
+    const sel = document.getElementById(id);
+    if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    navigator.mediaDevices.enumerateDevices().then(function (list) {
+        sel.innerHTML = '<option value="">' + defText + '</option>';
+        list.filter(function (d) { return d.kind === kind; }).forEach(function (d, i) {
+            const o = document.createElement('option');
+            o.value = d.deviceId;
+            o.textContent = d.label || ((kind === 'audioinput' ? 'Микрофон ' : 'Динамик ') + (i + 1));
+            sel.appendChild(o);
+        });
+        const saved = localStorage.getItem(storeKey);
+        if (saved) sel.value = saved;
+    }).catch(function () {});
+    sel.onchange = function () { localStorage.setItem(storeKey, sel.value); };
+}
+
 function openProfileModal() {
     const overlay = document.getElementById('profile-modal');
     if (!overlay) return;
