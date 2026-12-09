@@ -1003,7 +1003,13 @@ body.light-theme .push-hint { color: #5a6072 !important; }
             d.className = 'pending-item';
             d.innerHTML = '<span class="nm"></span><button class="ok">✓</button><button class="no">✗</button>';
             d.querySelector('.nm').textContent = p.from_name || p.from_id;
-            d.querySelector('.ok').onclick = function () { acceptReq(p); };
+            d.querySelector('.ok').onclick = function () {
+                var btn = this;
+                btn.textContent = '…';
+                btn.disabled = true;
+                d.querySelector('.no').disabled = true;
+                acceptReq(p);
+            };
             d.querySelector('.no').onclick = function () { rejectReq(p); };
             peopleList.appendChild(d);
         });

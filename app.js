@@ -425,6 +425,8 @@ function require2faSetup(username, onOk) {
 }
 
 async function handleAuthSubmit() {
+    var _btn = document.getElementById('auth-submit');
+    setTimeout(function () { if (window.__nnAuthBusy) window.__nnAuthBusy.clear(_btn); }, 15000);
     const usernameInput = document.getElementById('auth-username');
     const passwordInput = document.getElementById('auth-password');
 
@@ -513,7 +515,33 @@ function initAuth() {
         openAuthModal();
     });
 
-    document.getElementById('auth-submit').addEventListener('click', handleAuthSubmit);
+    
+// мгновенный отклик на кнопку входа: не ждём ответа сети
+(function () {
+  function markBusy(btn, text) {
+    if (!btn || btn.dataset.busy === '1') return;
+    btn.dataset.busy = '1';
+    btn.dataset.oldText = btn.textContent;
+    btn.textContent = text;
+    btn.disabled = true;
+  }
+  function clearBusy(btn) {
+    if (!btn) return;
+    btn.dataset.busy = '0';
+    if (btn.dataset.oldText) btn.textContent = btn.dataset.oldText;
+    btn.disabled = false;
+  }
+  window.__nnAuthBusy = { mark: markBusy, clear: clearBusy };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('auth-submit');
+    if (btn) {
+      btn.addEventListener('click', function () { markBusy(btn, 'Проверяю…'); });
+    }
+  });
+})();
+
+document.getElementById('auth-submit').addEventListener('click', handleAuthSubmit);
     document.getElementById('auth-close').addEventListener('click', closeAuthModal);
 
     // Закрытие по клику на затемнение и по клавише Escape
