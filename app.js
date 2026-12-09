@@ -1274,3 +1274,39 @@ function initCryptoLayerChat() {
         document.addEventListener('visibilitychange', function () { try { syncTimeSpent(); } catch (_) {} });
     } catch (_) {}
 })();
+
+// ===== эмбиент вокруг аватарки =====
+(function () {
+    function applyAmbient() {
+        var card = document.querySelector('.profile-modal');
+        if (!card) return;
+        var n = localStorage.getItem('pm_bg') || '1';
+        card.classList.remove('pm-1', 'pm-2', 'pm-3', 'pm-4');
+        card.classList.add('pm-' + n);
+
+        var dots = card.querySelector('.pm-dots');
+        if (dots && !dots.dataset.done) {
+            dots.dataset.done = '1';
+            ['1','2','3','4'].forEach(function (k) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'pm-dot d' + k + (k === n ? ' on' : '');
+                b.title = 'Вариант ' + k;
+                b.onclick = function () {
+                    localStorage.setItem('pm_bg', k);
+                    applyAmbient();
+                };
+                dots.appendChild(b);
+            });
+        } else if (dots) {
+            Array.prototype.forEach.call(dots.children, function (el, idx) {
+                el.classList.toggle('on', String(idx + 1) === n);
+            });
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('#profile-modal')) setTimeout(applyAmbient, 30);
+    }, true);
+    setInterval(applyAmbient, 1500);
+})();
