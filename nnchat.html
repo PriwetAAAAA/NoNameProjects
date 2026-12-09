@@ -1028,7 +1028,9 @@ body.light-theme .push-hint { color: #5a6072 !important; }
             <div class="avatar-settings">
                 <label>Аватар</label>
                 <div class="av-row">
-                    <div id="avPreview" class="av-preview">?</div>
+                    <div id="avPreview" class="av-preview" title="Аватарка">?</div>
+                <button type="button" id="avMenuBtn" title="Аватарка"
+                        style="margin-left:8px;width:34px;height:34px;border-radius:9px;border:none;cursor:pointer;background:rgba(255,255,255,.10);color:#e6eaf2;font-size:16px;line-height:1">⋯</button>
                     <button class="ghost" id="avPick">Загрузить</button>
                 </div>
             </div>
@@ -1733,7 +1735,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
 
 
     // клик по своей аватарке: посмотреть или изменить
-    function avatarMenu() {
+    window.avatarMenu = function avatarMenu() {
         var old = document.getElementById('nn-av-menu');
         if (old) { old.remove(); return; }
 
@@ -1773,6 +1775,8 @@ body.light-theme .push-hint { color: #5a6072 !important; }
             });
         }, 0);
     }
+
+    };
 
     function pickAvatar() {
         var inp = document.createElement('input');
@@ -2088,10 +2092,11 @@ body.light-theme .push-hint { color: #5a6072 !important; }
                 return;
             }
             var myAv = e.target.closest ? e.target.closest('#avPreview') : null;
-            if (myAv && typeof avatarMenu === 'function') { avatarMenu(); }
+            if (myAv) { if (window.avatarMenu) window.avatarMenu(); return; }
         }, true);
 
 $('avPick').onclick = pickAvatar;
+        if ($('avMenuBtn')) $('avMenuBtn').onclick = function () { if (window.avatarMenu) window.avatarMenu(); };
         if ($('avPreview')) {
             $('avPreview').style.cursor = 'pointer';
             $('avPreview').onclick = avatarMenu;
