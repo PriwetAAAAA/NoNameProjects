@@ -1150,13 +1150,28 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         inp.click();
     }
 
+
+    function safeSeg(s) {
+        var map = { 'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i',
+                    'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t',
+                    'у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'',
+                    'э':'e','ю':'yu','я':'ya' };
+        var out = String(s || 'user').toLowerCase().split('').map(function (ch) {
+            if (map[ch] !== undefined) return map[ch];
+            if (/[a-z0-9._-]/.test(ch)) return ch;
+            return '_';
+        }).join('');
+        out = out.replace(/_+/g, '_').replace(/^_+|_+$/g, '');
+        return out || 'user';
+    }
+
     async function sendFile(file) {
         if (!current || !file) return;
         if (file.size > 25 * 1024 * 1024) { alert('Максимум 25 МБ'); return; }
         var convNow = current.key;
         try {
             var safe = file.name.replace(/[^A-Za-z0-9_.\-]/g, '_');
-            var path = myId + '/' + Date.now() + '_' + safe;
+            var path = safeSeg(myId) + '/' + Date.now() + '_' + safe;
             var up = await sb.storage.from('chat-files').upload(path, file, { upsert: true });
             if (up.error) throw up.error;
             var pub = sb.storage.from('chat-files').getPublicUrl(path);

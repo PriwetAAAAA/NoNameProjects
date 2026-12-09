@@ -3632,3 +3632,45 @@ button:active, a:active, [role="button"]:active {
 
 /* обводка остаётся только для управления с клавиатуры */
 :focus:not(:focus-visible) { outline: none !important; }
+
+/* ===== светлая тема: аккуратная кнопка профиля ===== */
+html body.light-theme header .header-right #profile-btn,
+html body.light-theme #profile-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    height: 40px !important;
+    padding: 4px 14px 4px 4px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(17, 24, 39, .10) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .06) !important;
+    transform: none !important;
+    line-height: 1 !important;
+    max-width: 190px;
+}
+html body.light-theme #profile-btn:hover {
+    background: #f6f7fb !important;
+    border-color: rgba(79, 70, 229, .30) !important;
+}
+html body.light-theme #profile-btn img,
+html body.light-theme #profile-btn .avatar {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: none !important;
+    background: #eef0f7 !important;
+}
+html body.light-theme #profile-btn span,
+html body.light-theme #profile-btn .name {
+    color: #1a1f36 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

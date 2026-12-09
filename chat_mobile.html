@@ -190,14 +190,232 @@ body.menu-open .mc-backdrop { opacity: 1; pointer-events: auto; }
 .crop-box { position: relative; width: 260px; height: 260px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; background: #05060f; cursor: grab; border: 2px solid rgba(168,85,247,.5); }
 .crop-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none !important; }
 .crop-zoom { width: 100%; margin: 0 0 14px; }
+
+
+/* ============================================================
+   РЕДИЗАЙН: тёмный плоский интерфейс, без стекла и градиентов
+   ============================================================ */
+:root {
+    --bg: #0b0d12;
+    --panel: #14171e;
+    --panel-2: #1b1f29;
+    --line: #20242e;
+    --text: #e6eaf2;
+    --dim: #8a93a6;
+    --mute: #6b7484;
+    --accent: #4f7cff;
+    --ok: #35b67a;
+    --bad: #e2546a;
+}
+
+body.mobile-chat {
+    padding: 0 !important;
+    gap: 0 !important;
+    background: var(--bg) !important;
+    background-image: none !important;
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* шапка */
+.mc-top {
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid var(--line) !important;
+    background: #0e1116 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    padding: 12px 14px !important;
+    gap: 12px !important;
+}
+.mc-menu, .mc-mail {
+    width: 38px !important; height: 38px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    background: var(--panel) !important;
+    color: var(--text) !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+    box-shadow: none !important;
+}
+.mc-menu:active, .mc-mail:active { background: var(--panel-2) !important; }
+.mc-title h2 { font-size: 16px !important; color: var(--text) !important; }
+.mc-title .sub { font-size: 12px !important; color: var(--mute) !important; }
+
+/* чат */
+.mc-chat {
+    border-radius: 0 !important;
+    border: none !important;
+    background: var(--bg) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.chat-msgs { padding: 14px 12px !important; gap: 6px !important; }
+.msg { max-width: 84% !important; }
+.msg .who { color: var(--mute) !important; font-size: 11px !important; }
+.msg .bubble {
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 15px !important;
+    padding: 9px 13px !important;
+}
+.msg.other .bubble { background: var(--panel) !important; color: var(--text) !important; }
+.msg.own .bubble { background: var(--accent) !important; color: #fff !important; }
+.chat-empty { color: var(--mute) !important; }
+
+/* поле ввода */
+.chat-input-bar {
+    margin: 0 !important;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-top: 1px solid var(--line) !important;
+    background: #0e1116 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    gap: 8px !important;
+}
+.chat-input-bar input {
+    background: var(--panel) !important;
+    border: none !important;
+    color: var(--text) !important;
+    border-radius: 12px !important;
+    min-height: 44px !important;
+}
+.chat-input-bar input:focus { background: var(--panel-2) !important; }
+.chat-input-bar input::placeholder { color: var(--mute) !important; }
+.chat-input-bar .attach {
+    width: 44px !important; min-width: 44px !important; min-height: 44px !important;
+    border-radius: 12px !important;
+    background: var(--panel) !important;
+    color: var(--dim) !important;
+    border: none !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+}
+.chat-input-bar .attach:active { background: var(--panel-2) !important; }
+.chat-input-bar #sendBtn {
+    width: 44px !important; min-width: 44px !important; min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    background: var(--accent) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+}
+.chat-input-bar #sendBtn:disabled { background: var(--panel-2) !important; color: var(--mute) !important; }
+
+/* боковая панель */
+.mc-sidebar {
+    left: 0 !important; top: 0 !important; bottom: 0 !important;
+    width: 86vw !important; max-width: 330px !important;
+    border-radius: 0 16px 16px 0 !important;
+    border: none !important;
+    border-right: 1px solid var(--line) !important;
+    background: #10131a !important;
+    box-shadow: 0 0 0 100vmax rgba(0,0,0,.45) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.mc-backdrop { background: rgba(0,0,0,.5) !important; }
+.mc-account { border-bottom: 1px solid var(--line) !important; padding: 18px 16px !important; }
+.mc-account .av {
+    background: var(--accent) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+}
+.mc-account .nm { color: var(--text) !important; font-size: 15.5px !important; }
+.mc-account .em { color: var(--mute) !important; }
+.mc-list-head { color: var(--mute) !important; letter-spacing: .12em !important; }
+.person {
+    border-radius: 10px !important;
+    padding: 9px 10px !important;
+    color: var(--text) !important;
+}
+.person:hover { background: var(--panel) !important; }
+.person.active { background: var(--panel-2) !important; border-color: transparent !important; }
+.person .av { background: var(--panel-2) !important; color: var(--text) !important; }
+.person .av.grp { background: #262b37 !important; }
+.person .on { border-color: #10131a !important; background: var(--mute) !important; }
+.person .on.live { background: var(--ok) !important; }
+.person-prof { color: var(--mute) !important; }
+.mc-actions { border-top: 1px solid var(--line) !important; }
+.mc-actions button {
+    background: var(--panel) !important;
+    border: none !important;
+    color: var(--text) !important;
+    border-radius: 10px !important;
+}
+.mc-actions button:active { background: var(--panel-2) !important; }
+.mc-logout { border-top: 1px solid var(--line) !important; color: var(--bad) !important; }
+
+/* модалки */
+.nl-modal { background: rgba(4,5,9,.7) !important; }
+.nl-card {
+    background: var(--panel) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.nl-card h3 { color: var(--text) !important; }
+.nl-card p { color: var(--mute) !important; }
+.nl-card input, .dev-select {
+    background: #0e1116 !important;
+    border: 1px solid var(--line) !important;
+    color: var(--text) !important;
+    border-radius: 10px !important;
+}
+.nl-card input:focus, .dev-select:focus { border-color: var(--accent) !important; }
+.nl-card button.primary { background: var(--accent) !important; border-radius: 10px !important; }
+.nl-card button.ghost { border: 1px solid var(--line) !important; color: var(--dim) !important; border-radius: 10px !important; }
+.nl-card button.danger, .nl-card button.leave {
+    background: rgba(226,84,106,.12) !important;
+    border: 1px solid rgba(226,84,106,.4) !important;
+    color: #ff8b9d !important;
+    border-radius: 10px !important;
+}
+.nl-card .member { border-radius: 8px !important; }
+.nl-card .member:hover { background: var(--panel-2) !important; }
+
+/* профиль и звонки */
+.profile-av, .call-avatar, .av-preview {
+    background: var(--accent) !important;
+    border-radius: 50% !important;
+    color: #fff !important;
+}
+.profile-name { color: var(--text) !important; }
+.profile-status { color: var(--mute) !important; }
+.profile-status.live { color: var(--ok) !important; }
+.call-bar {
+    background: var(--panel) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,.5) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.call-name { color: var(--text) !important; }
+.call-status { color: var(--mute) !important; }
+.call-btn { background: var(--panel-2) !important; border: none !important; color: var(--text) !important; }
+.call-btn.danger, .call-btn.muted { background: var(--bad) !important; }
+.crop-box { border-color: var(--accent) !important; background: #0e1116 !important; }
+
+/* убираем синюю обводку при тапе */
+* { -webkit-tap-highlight-color: transparent; }
+button:focus, a:focus, input:focus { outline: none !important; }
+
 </style>
 </head>
 <body class="mobile-chat">
 
     <div class="mc-top">
-        <button class="mc-menu" id="mcMenu">☰</button>
+        <button class="mc-menu" id="mcMenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <div class="mc-title"><h2 id="chatTitle">Чат</h2><div class="sub" id="connText">Подключение...</div></div>
-        <button class="mc-mail" id="callBtn" title="Позвонить">📞</button>
+        <button class="mc-mail" id="callBtn" title="Позвонить"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
     </div>
 
     <div class="mc-body">
@@ -219,12 +437,12 @@ body.menu-open .mc-backdrop { opacity: 1; pointer-events: auto; }
 
         <div class="mc-chat">
             <div class="chat-msgs" id="msgs">
-                <div class="chat-empty" id="empty">Выбери чат слева (☰)</div>
+                <div class="chat-empty" id="empty">Выбери чат</div>
             </div>
             <div class="chat-input-bar">
-                <button id="attachBtn" class="attach" title="Прикрепить файл">📎</button>
+                <button id="attachBtn" class="attach" title="Прикрепить файл"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/></svg></button>
                 <input id="msgInput" type="text" placeholder="Сообщение..." autocomplete="off" enterkeyhint="send" maxlength="2000" disabled>
-                <button id="sendBtn" disabled>Отправить</button>
+                <button id="sendBtn" disabled aria-label="Отправить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8z"/></svg></button>
             </div>
         </div>
     </div>
@@ -236,7 +454,7 @@ body.menu-open .mc-backdrop { opacity: 1; pointer-events: auto; }
             <div class="call-name" id="callName">—</div>
             <div class="call-status" id="callStatus">—</div>
         </div>
-        <button id="callMic" class="call-btn" title="Микрофон">🎤</button>
+        <button id="callMic" class="call-btn" title="Микрофон"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button id="callEnd" class="call-btn danger" title="Завершить">✕</button>
     </div>
 
@@ -513,13 +731,28 @@ body.menu-open .mc-backdrop { opacity: 1; pointer-events: auto; }
         inp.click();
     }
 
+
+    function safeSeg(s) {
+        var map = { 'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i',
+                    'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t',
+                    'у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'',
+                    'э':'e','ю':'yu','я':'ya' };
+        var out = String(s || 'user').toLowerCase().split('').map(function (ch) {
+            if (map[ch] !== undefined) return map[ch];
+            if (/[a-z0-9._-]/.test(ch)) return ch;
+            return '_';
+        }).join('');
+        out = out.replace(/_+/g, '_').replace(/^_+|_+$/g, '');
+        return out || 'user';
+    }
+
     async function sendFile(file) {
         if (!current || !file) return;
         if (file.size > 25 * 1024 * 1024) { alert('Максимум 25 МБ'); return; }
         var convNow = current.key;
         try {
             var safe = file.name.replace(/[^A-Za-z0-9_.\-]/g, '_');
-            var path = myId + '/' + Date.now() + '_' + safe;
+            var path = safeSeg(myId) + '/' + Date.now() + '_' + safe;
             var up = await sb.storage.from('chat-files').upload(path, file, { upsert: true });
             if (up.error) throw up.error;
             var pub = sb.storage.from('chat-files').getPublicUrl(path);
