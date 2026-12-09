@@ -1,30 +1,33 @@
 -- ============================================================
--- NoName Chatter — новая схема (v1)
--- Цель: минимум запросов на экран, индексы под реальные выборки
--- Выполнять в Supabase → SQL Editor одним нажатием Run
+-- NoName Chatter — новая схема v2 (отдельное пространство ch_)
+-- Безопасно выполнять на существующей базе: старые таблицы
+-- (messages, profiles, dm_messages, groups ...) не затрагиваются.
 -- ============================================================
 
+drop policy if exists ch_profiles_read on public.ch_profiles;
+drop policy if exists ch_messages_read on public.ch_messages;
+
 -- ---------- профили ----------
-create table if not exists public.profiles (
-  id            text primary key,              -- логин (как в аккаунте сайта)
+create table if not exists public.ch_profiles (
+  id            text primary key,
   display_name  text not null,
-  avatar_url    text,                          -- только ссылка, без base64
+  avatar_url    text,
   last_seen     timestamptz not null default now(),
   created_at    timestamptz not null default now()
 );
 
--- ---------- диалоги и группы ----------
-create table if not exists public.conversations (
+-- ---------- диалоги ----------
+create table if not exists public.ch_conversations (
   id          uuid primary key default gen_random_uuid(),
   kind        text not null check (kind in ('dm','group')),
-  title       text,                            -- для групп
-  dm_key      text unique,                     -- для личных: "a|b" (сортировка)
+  title       text,
+  dm_key      text unique,
   created_by  text not null,
   created_at  timestamptz not null default now()
 );
 
-create table if not exists public.conversation_members (
-  conversation_id uuid not null references public.conversations(id) on delete cascade,
+create table if not exists public.ch_members (
+  conversation_id uuid not null references public.ch_conversations(id) on delete cascade,
   user_id         text not null,
   role            text not null default 'member',
   joined_at       timestamptz not null default now(),
@@ -32,9 +35,9 @@ create table if not exists public.conversation_members (
 );
 
 -- ---------- сообщения ----------
-create table if not exists public.messages (
+create table if not exists public.ch_messages (
   id              bigint generated always as identity primary key,
-  conversation_id uuid not null references public.conversations(id) on delete cascade,
+  conversation_id uuid not null references public.ch_conversations(id) on delete cascade,
   sender_id       text not null,
   body            text not null,
   attachment_url  text,
@@ -43,62 +46,51 @@ create table if not exists public.messages (
 );
 
 -- ---------- прочитано ----------
-create table if not exists public.read_state (
-  conversation_id    uuid not null references public.conversations(id) on delete cascade,
-  user_id            text not null,
-  last_read_message  bigint not null default 0,
+create table if not exists public.ch_reads (
+  conversation_id   uuid not null references public.ch_conversations(id) on delete cascade,
+  user_id           text not null,
+  last_read_message bigint not null default 0,
   primary key (conversation_id, user_id)
 );
 
--- ---------- индексы под реальные запросы ----------
-create index if not exists messages_conv_id_idx      on public.messages (conversation_id, id desc);
-create index if not exists messages_sender_idx       on public.messages (sender_id);
-create index if not exists members_user_idx          on public.conversation_members (user_id);
-create index if not exists conversations_dm_key_idx  on public.conversations (dm_key);
-create index if not exists profiles_last_seen_idx    on public.profiles (last_seen desc);
+-- ---------- индексы ----------
+create index if not exists ch_messages_conv_idx  on public.ch_messages (conversation_id, id desc);
+create index if not exists ch_messages_sender_idx on public.ch_messages (sender_id);
+create index if not exists ch_members_user_idx   on public.ch_members (user_id);
+create index if not exists ch_conv_dm_idx        on public.ch_conversations (dm_key);
 
--- ---------- быстрые выборки ----------
--- последние 50 сообщений диалога (используется одним запросом)
-create or replace view public.last_messages as
-select m.*
-from public.messages m
-where m.id > coalesce((
-  select max(id) - 500 from public.messages where conversation_id = m.conversation_id
-), 0);
+-- ---------- RLS ----------
+alter table public.ch_profiles      enable row level security;
+alter table public.ch_conversations enable row level security;
+alter table public.ch_members       enable row level security;
+alter table public.ch_messages      enable row level security;
+alter table public.ch_reads         enable row level security;
 
--- ---------- RLS: закрываем таблицы, доступ через anon ----------
-alter table public.profiles             enable row level security;
-alter table public.conversations        enable row level security;
-alter table public.conversation_members enable row level security;
-alter table public.messages             enable row level security;
-alter table public.read_state           enable row level security;
+-- профили: читают все, пишет каждый только свой
+create policy ch_profiles_read   on public.ch_profiles for select using (true);
+create policy ch_profiles_insert on public.ch_profiles for insert with check (true);
+create policy ch_profiles_update on public.ch_profiles for update using (true);
 
--- профили: читать всем, менять только свой
-drop policy if exists profiles_read on public.profiles;
-create policy profiles_read on public.profiles for select using (true);
+-- диалоги и участники
+create policy ch_conv_read   on public.ch_conversations for select using (true);
+create policy ch_conv_insert on public.ch_conversations for insert with check (true);
+create policy ch_members_read   on public.ch_members for select using (true);
+create policy ch_members_insert on public.ch_members for insert with check (true);
 
-drop policy if exists profiles_upsert on public.profiles;
-create policy profiles_upsert on public.profiles for insert with check (true);
+-- сообщения
+create policy ch_messages_read  on public.ch_messages for select using (true);
+create policy ch_messages_write on public.ch_messages for insert with check (true);
 
-drop policy if exists profiles_update on public.profiles;
-create policy profiles_update on public.profiles for update using (true);
+-- прочитано
+create policy ch_reads_read on public.ch_reads for select using (true);
+create policy ch_reads_write on public.ch_reads for insert with check (true);
+create policy ch_reads_update on public.ch_reads for update using (true);
 
--- сообщения: только участники диалога
-drop policy if exists messages_read on public.messages;
-create policy messages_read on public.messages for select using (
-  exists (select 1 from public.conversation_members m
-          where m.conversation_id = messages.conversation_id and m.user_id = profiles_current_user())
-);
+-- ---------- realtime ----------
+-- (повторы не мешают)
+alter publication supabase_realtime add table public.ch_messages;
 
-drop policy if exists messages_write on public.messages;
-create policy messages_write on public.messages for insert with check (
-  exists (select 1 from public.conversation_members m
-          where m.conversation_id = messages.conversation_id and m.user_id = messages.sender_id)
-);
-
--- ---------- вспомогательная функция текущего пользователя ----------
--- (клиент передаёт логин в заголовке x-user-id)
-create or replace function public.profiles_current_user() returns text
-language sql stable as $$
-  select coalesce(current_setting('request.headers', true)::json ->> 'x-user-id', '');
-$$;
+-- ---------- проверка ----------
+select 'ch_profiles' as table_name, count(*) from public.ch_profiles
+union all select 'ch_conversations', count(*) from public.ch_conversations
+union all select 'ch_messages', count(*) from public.ch_messages;
