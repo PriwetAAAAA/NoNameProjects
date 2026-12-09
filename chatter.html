@@ -271,16 +271,35 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   sendBtn.onclick = sendMessage;
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMessage(); });
 
+  function retry(fn, tries, delay) {
+    tries = tries || 3; delay = delay || 700;
+    return fn().then(function (r) {
+      if (r && r.error) throw r.error;
+      return r;
+    }).catch(function (e) {
+      if (tries <= 1) throw e;
+      return new Promise(function (res) { setTimeout(res, delay); })
+        .then(function () { return retry(fn, tries - 1, delay * 2); });
+    });
+  }
+
   function loadContacts() {
-    return sb.from('friendships').select('*')
-      .or('a_id.eq.' + me.id + ',b_id.eq.' + me.id)
+    return retry(function () {
+      return sb.from('friendships').select('*')
+        .or('a_id.eq.' + me.id + ',b_id.eq.' + me.id);
+    })
       .then(function (r) {
         contacts = (r.data || []).map(function (f) {
           var otherId = f.a_id === me.id ? f.b_id : f.a_id;
           var otherName = f.a_id === me.id ? (f.b_name || f.b_id) : (f.a_name || f.a_id);
           return { id: otherId, name: otherName, online: false };
         });
-        renderPeople();
+        if (!contacts.length) {
+          peopleEl.innerHTML = '<div style="padding:16px;color:#6b7484;font-size:12.5px;line-height:1.5">' +
+            'Список не загрузился. Проверь связь и обнови страницу.</div>';
+        } else {
+          renderPeople();
+        }
         var ids = [me.id].concat(contacts.map(function (c) { return c.id; }));
         return sb.from('ch_profiles').select('id,avatar_url').in('id', ids).then(function (pr) {
           (pr.data || []).forEach(function (x) { if (x.avatar_url) avatars[x.id] = x.avatar_url; });
