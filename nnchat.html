@@ -1318,11 +1318,44 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         return out || 'user';
     }
 
+    // сжимаем фото перед отправкой: быстрее грузится и открывается
+    function compressImage(file, maxSide, quality) {
+        return new Promise(function (resolve) {
+            if (!/^image\/(jpeg|png|webp)$/i.test(file.type) || file.size < 250 * 1024) {
+                resolve(file); return;
+            }
+            var img = new Image();
+            var url = URL.createObjectURL(file);
+            img.onload = function () {
+                try {
+                    var w = img.naturalWidth, h = img.naturalHeight;
+                    var k = Math.min(1, (maxSide || 1600) / Math.max(w, h));
+                    var cw = Math.round(w * k), ch = Math.round(h * k);
+                    var cv = document.createElement('canvas');
+                    cv.width = cw; cv.height = ch;
+                    cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+                    cv.toBlob(function (blob) {
+                        URL.revokeObjectURL(url);
+                        if (!blob) { resolve(file); return; }
+                        blob.name = file.name;
+                        resolve(blob.size < file.size ? blob : file);
+                    }, 'image/jpeg', quality || 0.82);
+                } catch (e) {
+                    URL.revokeObjectURL(url);
+                    resolve(file);
+                }
+            };
+            img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+            img.src = url;
+        });
+    }
+
     async function sendFile(file) {
         if (!current || !file) return;
         if (file.size > 25 * 1024 * 1024) { alert('Максимум 25 МБ'); return; }
         var convNow = current.key;
         try {
+            file = await compressImage(file, 1600, 0.82);
             var safe = file.name.replace(/[^A-Za-z0-9_.\-]/g, '_');
             var path = safeSeg(myId) + '/' + Date.now() + '_' + safe;
             var up = await sb.storage.from('chat-files').upload(path, file, { upsert: true });
