@@ -24,7 +24,27 @@
         } catch (_) { return null; }
     }
 
-    async function getToken() {
+    
+function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+    });
+}
+
+// Firebase грузим только в момент включения уведомлений — чтобы чат открывался быстро
+async function ensureFirebase() {
+    if (window.firebase && window.firebase.messaging) return;
+    await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+}
+
+async function getToken() {
+    await ensureFirebase();
         try {
             if (!configured()) return null;
             var reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
