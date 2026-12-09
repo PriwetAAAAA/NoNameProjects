@@ -126,43 +126,30 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   var SB_URL = 'https://phqorijqnkngxbvsyqli.supabase.co';
   var SB_KEY = 'sb_publishable_8WhmMVAwFrADpdKq-Dv9Vw_zhBXi3PC';
 
-  var sb = null, me = null, people = [], current = null, channel = null, avatars = {};
+  var sb = null, me = null, contacts = [], current = null, channel = null, avatars = {};
 
   var $ = function (id) { return document.getElementById(id); };
   var msgs = $('msgs'), peopleEl = $('people'), input = $('input'), sendBtn = $('send');
 
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function initial(n) { return (n || '?').trim().charAt(0).toUpperCase() || '?'; }
-  function convOf(a, b) { return [a, b].sort().join('|'); }
+  function dmKey(a, b) { return [a, b].sort().join('|'); }
   function isMobile() { return window.matchMedia('(max-width:760px)').matches; }
 
-  // ---------- сессия ----------
   function readMe() {
     try {
-      var raw = localStorage.getItem('steam_user');
-      if (!raw) return null;
-      var u = JSON.parse(raw);
+      var u = JSON.parse(localStorage.getItem('steam_user') || 'null');
       if (!u) return null;
       var id = u.id || u.name || '';
       var name = u.name || u.id || '';
-      if (!name || name === 'Гость') return null;
-      return { id: id, name: name };
+      if (!name || name === '\u0413\u043e\u0441\u0442\u044c') return null;
+      return { id: id || name, name: name };
     } catch (e) { return null; }
   }
 
-  // ---------- кэш ----------
-  function cacheKey(k) { return 'ch_msgs_' + k; }
+  function cacheKey(k) { return 'ch2_' + k; }
   function cacheGet(k) { try { return JSON.parse(localStorage.getItem(cacheKey(k)) || '[]'); } catch (e) { return []; } }
   function cacheSet(k, list) { try { localStorage.setItem(cacheKey(k), JSON.stringify((list || []).slice(-80))); } catch (e) {} }
-
-  // ---------- аватарки: один источник ----------
-  function loadAvatars(ids) {
-    if (!ids.length) return Promise.resolve();
-    return sb.from('profiles').select('id,avatar').in('id', ids).then(function (r) {
-      (r.data || []).forEach(function (p) { if (p.avatar) avatars[p.id] = p.avatar; });
-      paintMe(); renderPeople(); paintChatHeader();
-    }).catch(function () {});
-  }
 
   function paintMe() {
     var av = avatars[me.id];
@@ -170,28 +157,16 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
     $('meName').textContent = me.name;
   }
 
-  function paintChatHeader() {
-    if (!current) return;
-    var peer = people.filter(function (p) { return p.id === current.peerId; })[0];
-    var av = peer && avatars[peer.id];
-    $('title').textContent = current.title;
-    $('state').textContent = peer ? (peer.online ? 'в сети' : 'не в сети') : '';
-    $('state').className = 'state' + (peer && peer.online ? ' live' : '');
-  }
-
-  // ---------- список ----------
   function renderPeople() {
     peopleEl.innerHTML = '';
-    people.forEach(function (p) {
+    contacts.forEach(function (p) {
       var row = document.createElement('button');
       row.className = 'person' + (current && current.peerId === p.id ? ' on' : '');
       row.onclick = function () { openChat(p); };
 
       var av = document.createElement('div');
       av.className = 'av';
-      av.innerHTML = avatars[p.id]
-        ? '<img src="' + esc(avatars[p.id]) + '" alt="">'
-        : esc(initial(p.name));
+      av.innerHTML = avatars[p.id] ? '<img src="' + esc(avatars[p.id]) + '" alt="">' : esc(initial(p.name));
       var st = document.createElement('span');
       st.className = 'st' + (p.online ? ' live' : '');
       av.appendChild(st);
@@ -205,126 +180,139 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
     });
   }
 
-  // ---------- сообщения ----------
   function addMessage(m) {
-    var empty = $('empty');
-    if (empty) empty.remove();
-
+    var e = $('empty'); if (e) e.remove();
     var wrap = document.createElement('div');
     wrap.className = 'msg ' + (m.sender_id === me.id ? 'own' : 'other');
-
     if (m.sender_id !== me.id) {
       var who = document.createElement('div');
       who.className = 'who';
       who.textContent = m.sender_name || '';
       wrap.appendChild(who);
     }
-
     var b = document.createElement('div');
     b.className = 'bubble';
-    b.textContent = m.content || '';
+    b.textContent = m.body || '';
     wrap.appendChild(b);
-
     msgs.appendChild(wrap);
     while (msgs.children.length > 300) msgs.removeChild(msgs.firstChild);
   }
 
   function scrollBottom() { msgs.scrollTop = msgs.scrollHeight; }
 
+  // находим или создаём личный диалог
+  function ensureConversation(peerId) {
+    var key = dmKey(me.id, peerId);
+    return sb.from('ch_conversations').select('id,dm_key').eq('dm_key', key).maybeSingle()
+      .then(function (r) {
+        if (r.data && r.data.id) return r.data.id;
+        return sb.from('ch_conversations')
+          .insert([{ kind: 'dm', dm_key: key, created_by: me.id }])
+          .select('id').single()
+          .then(function (ins) {
+            var id = ins.data.id;
+            return sb.from('ch_members').insert([
+              { conversation_id: id, user_id: me.id },
+              { conversation_id: id, user_id: peerId }
+            ]).then(function () { return id; });
+          });
+      });
+  }
+
   function openChat(p) {
-    current = { peerId: p.id, title: p.name, key: convOf(me.id, p.id) };
+    current = { peerId: p.id, title: p.name, convId: null };
     if (isMobile()) document.body.classList.remove('list');
 
-    $('title').textContent = current.title;
+    $('title').textContent = p.name;
+    $('state').textContent = p.online ? 'в сети' : '';
+    $('state').className = 'state' + (p.online ? ' live' : '');
     msgs.innerHTML = '';
     input.disabled = false; sendBtn.disabled = false;
     renderPeople();
-    paintChatHeader();
 
-    var cached = cacheGet(current.key);
+    var cached = cacheGet(dmKey(me.id, p.id));
     if (cached.length) { cached.forEach(addMessage); scrollBottom(); }
 
-    sb.from('dm_messages').select('*').eq('conv', current.key)
-      .order('created_at', { ascending: true }).limit(200)
-      .then(function (r) {
-        var list = r.data || [];
-        msgs.innerHTML = '';
-        if (!list.length) {
-          msgs.innerHTML = '<div class="empty">Напиши первым</div>';
-        } else {
-          list.forEach(addMessage);
-          scrollBottom();
-        }
-        cacheSet(current.key, list);
-      }).catch(function () { /* сеть упала — остаёмся на кэше */ });
+    ensureConversation(p.id).then(function (convId) {
+      current.convId = convId;
+      return sb.from('ch_messages').select('*').eq('conversation_id', convId)
+        .order('id', { ascending: true }).limit(200);
+    }).then(function (r) {
+      var list = r.data || [];
+      msgs.innerHTML = '';
+      if (!list.length) msgs.innerHTML = '<div class="empty">\u041d\u0430\u043f\u0438\u0448\u0438 \u043f\u0435\u0440\u0432\u044b\u043c</div>';
+      else { list.forEach(addMessage); scrollBottom(); }
+      cacheSet(dmKey(me.id, p.id), list);
 
-    if (channel) { try { channel.unsubscribe(); } catch (e) {} }
-    channel = sb.channel('ch_' + current.key + '_' + Date.now())
-      .on('postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'dm_messages', filter: 'conv=eq.' + current.key },
-        function (payload) {
-          addMessage(payload.new); scrollBottom();
-          var c = cacheGet(current.key); c.push(payload.new); cacheSet(current.key, c);
-        })
-      .subscribe();
+      if (channel) { try { channel.unsubscribe(); } catch (e) {} }
+      channel = sb.channel('ch_' + current.convId + '_' + Date.now())
+        .on('postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'ch_messages', filter: 'conversation_id=eq.' + current.convId },
+          function (pl) {
+            addMessage(pl.new); scrollBottom();
+            var c = cacheGet(dmKey(me.id, p.id)); c.push(pl.new); cacheSet(dmKey(me.id, p.id), c);
+          }).subscribe();
+    }).catch(function () {});
   }
 
   function sendMessage() {
     var text = input.value.trim();
     if (!text || !current) return;
     input.value = '';
-    sb.from('dm_messages').insert([{
-      conv: current.key, sender_id: me.id, sender_name: me.name, content: text
-    }]).then(function (r) {
+    var payload = { conversation_id: current.convId, sender_id: me.id, body: text };
+    sb.from('ch_messages').insert([payload]).then(function (r) {
       if (r.error) { input.value = text; return; }
-      var c = cacheGet(current.key);
-      c.push({ conv: current.key, sender_id: me.id, sender_name: me.name, content: text, created_at: new Date().toISOString() });
-      cacheSet(current.key, c);
+      var c = cacheGet(dmKey(me.id, current.peerId));
+      c.push({ conversation_id: current.convId, sender_id: me.id, body: text, sender_name: me.name });
+      cacheSet(dmKey(me.id, current.peerId), c);
     });
   }
 
   sendBtn.onclick = sendMessage;
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMessage(); });
 
-  // ---------- люди ----------
-  function loadPeople() {
+  function loadContacts() {
     return sb.from('friendships').select('*')
       .or('a_id.eq.' + me.id + ',b_id.eq.' + me.id)
       .then(function (r) {
-        people = (r.data || []).map(function (f) {
+        contacts = (r.data || []).map(function (f) {
           var otherId = f.a_id === me.id ? f.b_id : f.a_id;
           var otherName = f.a_id === me.id ? (f.b_name || f.b_id) : (f.a_name || f.a_id);
           return { id: otherId, name: otherName, online: false };
         });
         renderPeople();
-        return loadAvatars([me.id].concat(people.map(function (p) { return p.id; })));
+        var ids = [me.id].concat(contacts.map(function (c) { return c.id; }));
+        return sb.from('ch_profiles').select('id,avatar_url').in('id', ids).then(function (pr) {
+          (pr.data || []).forEach(function (x) { if (x.avatar_url) avatars[x.id] = x.avatar_url; });
+          paintMe(); renderPeople();
+        });
       });
   }
 
-  function loadPresence() {
-    var ch = sb.channel('ch_online', { config: { presence: { key: me.id } } });
+  function trackPresence() {
+    var ch = sb.channel('ch_presence', { config: { presence: { key: me.id } } });
     ch.on('presence', { event: 'sync' }, function () {
-      var state = ch.presenceState();
-      var online = Object.keys(state);
-      people.forEach(function (p) { p.online = online.indexOf(p.id) !== -1; });
-      renderPeople(); paintChatHeader();
-    }).subscribe(function (status) {
-      if (status === 'SUBSCRIBED') { try { ch.track({ at: Date.now() }); } catch (e) {} }
-    });
+      var online = Object.keys(ch.presenceState());
+      contacts.forEach(function (c) { c.online = online.indexOf(c.id) !== -1; });
+      renderPeople();
+      if (current && current.peerId) {
+        var peer = contacts.filter(function (c) { return c.id === current.peerId; })[0];
+        if (peer) { $('state').textContent = peer.online ? 'в сети' : ''; $('state').className = 'state' + (peer.online ? ' live' : ''); }
+      }
+    }).subscribe(function (s) { if (s === 'SUBSCRIBED') { try { ch.track({ at: Date.now() }); } catch (e) {} } });
   }
 
-  // ---------- запуск ----------
   function boot() {
     if (!window.supabase) { setTimeout(boot, 100); return; }
-
     me = readMe();
     if (!me) { $('gate').classList.add('on'); return; }
 
     sb = window.__nnSupabaseClient || window.supabase.createClient(SB_URL, SB_KEY);
 
-    paintMe();
-    loadPeople();
-    loadPresence();
+    sb.from('ch_profiles').upsert([{ id: me.id, display_name: me.name, last_seen: new Date().toISOString() }], { onConflict: 'id' })
+      .then(function () {
+        paintMe(); loadContacts(); trackPresence();
+      });
 
     $('gateBtn').onclick = function () { location.href = '/'; };
     $('burger').onclick = function () { document.body.classList.toggle('list'); };
