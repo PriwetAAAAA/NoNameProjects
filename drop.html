@@ -172,6 +172,12 @@ button:active, a:active, [role="button"]:active {
 .plat-pop button:hover { background: var(--panel-2); }
 .plat-pop .soon { font-size: 11px; color: var(--mute); margin-left: auto; }
 
+
+.plat-pop button.plat-disabled {
+  color: var(--mute); cursor: default; opacity: .55;
+}
+.plat-pop button.plat-disabled:hover { background: transparent; }
+.plat-pop button.plat-disabled .soon { color: var(--mute); font-style: italic; }
 </style>
 </head>
 <body>
@@ -206,8 +212,8 @@ button:active, a:active, [role="button"]:active {
           <button type="button" data-plat="linux">
             <span>Linux</span><span class="soon">скоро</span>
           </button>
-          <button type="button" data-plat="mac">
-            <span>Apple Mac</span><span class="soon">скоро</span>
+          <button type="button" class="plat-disabled" disabled data-plat="mac">
+            <span>Apple Mac</span><span class="soon">когда-нибудь сделаем</span>
           </button>
         </div>
       </div>
