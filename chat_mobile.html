@@ -7,9 +7,17 @@
 <link rel="icon" type="image/png" href="/logo-mascot.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://phqorijqnkngxbvsyqli.supabase.co" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/style.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="/app.js" defer></script>
+<script>
+// кэш статики: второе открытие чата — почти мгновенное
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/nn-sw.js').catch(function () {});
+  });
+}
+</script>
 <script>
 // тяжёлые модули (почта, push) — только после того, как чат уже открылся
 window.addEventListener('load', function () {

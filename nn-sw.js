@@ -40,3 +40,34 @@ self.addEventListener('push', function (event) {
         })
     );
 });
+
+// --- кэш статики: повторные открытия почти мгновенные ---
+var NN_CACHE = 'nn-static-v1';
+var NN_ASSETS = ['/style.css', '/app.js', '/nnchat.html', '/chat_mobile.html', '/logo-mascot.png', '/drop.png'];
+
+self.addEventListener('install', function (e) {
+    e.waitUntil(caches.open(NN_CACHE).then(function (c) { return c.addAll(NN_ASSETS).catch(function () {}); }));
+});
+
+self.addEventListener('fetch', function (e) {
+    var req = e.request;
+    if (req.method !== 'GET') return;
+    var url = new URL(req.url);
+    if (url.origin !== location.origin) return;
+
+    var isAsset = /\.(css|js|png|jpg|jpeg|svg|woff2?|ico)$/i.test(url.pathname);
+    if (!isAsset) return;
+
+    e.respondWith(
+        caches.match(req).then(function (hit) {
+            var net = fetch(req).then(function (res) {
+                if (res && res.ok) {
+                    var copy = res.clone();
+                    caches.open(NN_CACHE).then(function (c) { c.put(req, copy); });
+                }
+                return res;
+            }).catch(function () { return hit; });
+            return hit || net;
+        })
+    );
+});

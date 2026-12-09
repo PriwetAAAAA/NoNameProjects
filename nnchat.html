@@ -7,9 +7,17 @@
 <link rel="icon" type="image/png" href="/logo-mascot.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://phqorijqnkngxbvsyqli.supabase.co" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/style.css"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="/app.js" defer></script>
+<script>
+// кэш статики: второе открытие чата — почти мгновенное
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/nn-sw.js').catch(function () {});
+  });
+}
+</script>
 <script>
 // тяжёлые модули (почта, push) — только после того, как чат уже открылся
 window.addEventListener('load', function () {
@@ -1026,6 +1034,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
                 });
                 renderPeople();
                 loadAvatars();
+                if (!current) setTimeout(function () { if (!current) restoreLastConv(); }, 300);
             }).catch(function () {});
     }
 
@@ -1041,6 +1050,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
                 if (!ids.length) { groups = []; renderPeople(); return; }
                 return q(function () { return sb.from('groups').select('*').in('id', ids); }).then(function (r2) {
                     groups = r2.data || []; renderPeople();
+                    if (!current) setTimeout(function () { if (!current) restoreLastConv(); }, 300);
                 });
             }).catch(function () {});
     }
@@ -1119,8 +1129,36 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         while (msgs.children.length > 300) msgs.removeChild(msgs.firstChild);
     }
 
+    function saveLastConv() {
+        try { localStorage.setItem('nn_last_conv', JSON.stringify(current)); } catch (_) {}
+    }
+
+    async function restoreLastConv() {
+        try {
+            var raw = localStorage.getItem('nn_last_conv');
+            if (!raw) return false;
+            var last = JSON.parse(raw);
+            if (!last || !last.type) return false;
+
+            if (last.type === 'dm') {
+                var f = friends.filter(function (x) { return x.id === last.peerId; })[0];
+                if (!f) return false;
+                openDm(f);
+                return true;
+            }
+            if (last.type === 'group') {
+                var g = groups.filter(function (x) { return x.id === last.groupId; })[0];
+                if (!g) return false;
+                openGroup(g);
+                return true;
+            }
+        } catch (_) {}
+        return false;
+    }
+
     function openDm(f) {
         current = { type: 'dm', key: convKey(f.id), title: f.name || f.id, peerId: f.id };
+        saveLastConv();
         window.__nnChatCurrentConv = current.key;
         chatTitle.textContent = current.title;
         setConn(!!onlineIds[f.id], onlineIds[f.id] ? 'В сети' : 'Не в сети');
@@ -1136,6 +1174,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
 
     function openGroup(g) {
         current = { type: 'group', key: 'group:' + g.id, title: g.name || 'Группа', groupId: g.id, isOwner: g.owner_id === myId };
+        saveLastConv();
         window.__nnChatCurrentConv = current.key;
         chatTitle.textContent = current.title;
         setConn(true, 'Группа');
