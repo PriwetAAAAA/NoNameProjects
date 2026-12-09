@@ -1355,7 +1355,13 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         if (file.size > 25 * 1024 * 1024) { alert('Максимум 25 МБ'); return; }
         var convNow = current.key;
         try {
-            file = await compressImage(file, 1600, 0.82);
+            try {
+                var shrunk = await compressImage(file, 1600, 0.82);
+                if (shrunk && shrunk.size) {
+                    if (!shrunk.name) shrunk.name = file.name;
+                    file = shrunk;
+                }
+            } catch (e) { /* сжатие не удалось — отправляем как есть */ }
             var safe = file.name.replace(/[^A-Za-z0-9_.\-]/g, '_');
             var path = safeSeg(myId) + '/' + Date.now() + '_' + safe;
             // 3 попытки: соединение часто рвётся на середине
