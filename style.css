@@ -1469,7 +1469,7 @@ body.light-theme #profile-btn:hover {
 /* Светлая тема: кнопки входа и профиля */
 body.light-theme #login-btn,
 body.light-theme #profile-btn {
-    background: #fdf5e6 !important;
+    background: #ffffff !important;
     color: #07080b !important;
     border: 1px solid rgba(0, 0, 0, 0.1) !important;
     border-radius: 8px !important;
@@ -1477,7 +1477,7 @@ body.light-theme #profile-btn {
 /* ===== СВЕТЛАЯ ТЕМА: кнопки входа и профиля ===== */
 body.light-theme #login-btn,
 body.light-theme #profile-btn {
-    background: #fdf5e6 !important;
+    background: #ffffff !important;
     color: #07080b !important;
     border: 1px solid rgba(0, 0, 0, 0.1) !important;
     border-radius: 8px !important;
@@ -1495,7 +1495,7 @@ body.light-theme #profile-btn:hover {
 /* Жесткий принудительный кремовый стиль для светлой темы */
 body.light-theme #login-btn,
 body.light-theme #profile-btn {
-    background: #fdf5e6 !important; /* Мягкий кремовый оттенок */
+    background: #ffffff !important; /* Мягкий кремовый оттенок */
     color: #07080b !important;       /* Контрастный черный текст */
     border: 1px solid rgba(0, 0, 0, 0.1) !important;
     border-radius: 8px !important;    /* Физический объем кнопок */
@@ -1518,8 +1518,8 @@ body.light-theme #profile-btn:before {
 html body.light-theme button#login-btn,
 html body.light-theme a#profile-btn,
 html body.light-theme .nav-link-btn {
-    background: #fdf5e6 !important;       /* Мягкий кремовый фон */
-    background-color: #fdf5e6 !important; /* Дублируем для надежности */
+    background: #ffffff !important;       /* Мягкий кремовый фон */
+    background-color: #ffffff !important; /* Дублируем для надежности */
     color: #07080b !important;            /* Строго глубокий черный текст */
     border: 1px solid rgba(0, 0, 0, 0.12) !important;
     border-radius: 8px !important;         /* Округляем углы */
