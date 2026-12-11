@@ -1113,7 +1113,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
     }
 
     function q(fn, tries) {
-        tries = tries || 4;
+        tries = tries || 2;
         function attempt(n) {
             return Promise.resolve().then(fn).then(function (res) {
                 if (res && res.error) throw res.error;
@@ -2037,7 +2037,12 @@ body.light-theme .push-hint { color: #5a6072 !important; }
 
         // профиль
         q(function () { return sb.from('profiles').upsert({ id: myId, name: myName, last_seen: new Date().toISOString() }); }).catch(function () {});
-        setInterval(function () { q(function () { return sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', myId); }).catch(function () {}); }, 30000);
+        // отметка «в сети»: одна попытка раз в 60 секунд, без повторов
+        setInterval(function () {
+            q(function () {
+                return sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', myId);
+            }, 1).catch(function () {});
+        }, 60000);
 
         // приглашения в реальном времени
         sb.channel('fr_' + Date.now())
