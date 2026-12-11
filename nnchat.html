@@ -1194,6 +1194,12 @@ body.light-theme .push-hint { color: #5a6072 !important; }
     }
 
     function loadFriends() {
+        // мгновенный показ сохранённого списка, сеть — параллельно
+        try {
+            var cachedF = JSON.parse(localStorage.getItem('nn_contacts') || '[]');
+            if (cachedF.length && !friends.length) { friends = cachedF; renderPeople(); }
+        } catch (_) {}
+
         q(function () { return sb.from('friendships').select('*').or('a_id.eq.' + myId + ',b_id.eq.' + myId); })
             .then(function (res) {
                 friends = (res.data || []).map(function (f) {
