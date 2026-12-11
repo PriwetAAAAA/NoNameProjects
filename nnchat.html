@@ -1409,7 +1409,41 @@ body.light-theme .push-hint { color: #5a6072 !important; }
         el.style.display = on ? '' : 'none';
     }
 
+    var _pollTimer = null, _lastMsgId = 0;
+
+    // опрос новых сообщений: работает даже если WebSocket блокируется
+    function startPolling(conv) {
+        stopPolling();
+        _pollTimer = setInterval(function () {
+            if (document.hidden || !current || current.key !== conv) return;
+            q(function () {
+                var base = sb.from('dm_messages').select('*').eq('conv', conv);
+                if (_lastMsgId > 0) base = base.gt('id', _lastMsgId);
+                return base.order('id', { ascending: true }).limit(50);
+            }, 1).then(function (res) {
+                var list = res.data || [];
+                if (!list.length) return;
+                list.forEach(function (m) {
+                    if (m.id && m.id > _lastMsgId) _lastMsgId = m.id;
+                    addMessage(m);
+                });
+                scrollBottom();
+                var c = mcLoad(conv); cacheSetSafe(conv, c.concat(list));
+            }).catch(function () {});
+        }, 4000);
+    }
+
+    function stopPolling() {
+        if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
+    }
+
+    function cacheSetSafe(conv, list) {
+        try { mcSave(conv, list); } catch (_) {}
+    }
+
     function loadMessages(conv) {
+        _lastMsgId = 0;
+        startPolling(conv);
         setLoading(true);
         var cached = mcLoad(conv);
         if (cached.length) { cached.forEach(addMessage); scrollBottom(); }
@@ -1426,6 +1460,7 @@ body.light-theme .push-hint { color: #5a6072 !important; }
     }
 
     function subscribeConv(conv) {
+        startPolling(conv);
         if (convChannel) { try { convChannel.unsubscribe(); } catch (_) {} convChannel = null; }
         convChannel = sb.channel('conv_' + conv + '_' + Date.now())
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'dm_messages', filter: 'conv=eq.' + conv },
