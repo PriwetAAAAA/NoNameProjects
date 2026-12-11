@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Диагностика NoName</title>
+<style>
+body{background:#0b0d12;color:#e6eaf2;font:14px/1.5 Inter,system-ui,sans-serif;margin:0;padding:20px}
+h1{font-size:18px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;max-width:860px}
+td,th{border-bottom:1px solid #20242e;padding:8px 10px;text-align:left;font-variant-numeric:tabular-nums}
+th{color:#7a8494;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.ok{color:#35b67a}.bad{color:#e2546a}.warn{color:#e0a63c}
+pre{background:#0e1116;border:1px solid #20242e;border-radius:10px;padding:12px;max-width:860px;overflow:auto;font-size:12px}
+button{background:#4f7cff;color:#fff;border:none;border-radius:9px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:14px}
+</style>
+</head>
+<body>
+<h1>Диагностика браузера → серверов NoName</h1>
+<button id="run">Запустить заново</button>
+<table>
+  <thead><tr><th>Проверка</th><th>Время</th><th>Результат</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<pre id="info">собираю данные о браузере…</pre>
+
+<script>
+const URLS = [
+  ['Сайт — стили', 'https://nonameprojects.ru/style.css'],
+  ['Сайт — скрипт', 'https://nonameprojects.ru/app.js'],
+  ['Сайт — библиотека', 'https://nonameprojects.ru/supabase.min.js'],
+  ['Supabase — API', 'https://phqorijqnkngxbvsyqli.supabase.co/rest/v1/'],
+  ['Supabase — авторизация', 'https://phqorijqnkngxbvsyqli.supabase.co/auth/v1/health']
+];
+
+function row(name, ms, text, cls) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + name + '</td><td>' + (ms == null ? '—' : ms.toFixed(0) + ' мс') + '</td>' +
+                 '<td class="' + (cls || '') + '">' + text + '</td>';
+  document.getElementById('rows').appendChild(tr);
+}
+
+async function check(name, url) {
+  const t0 = performance.now();
+  try {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' });
+    const ms = performance.now() - t0;
+    row(name, ms, 'HTTP ' + r.status, r.ok || r.status === 401 ? 'ok' : 'warn');
+    return ms;
+  } catch (e) {
+    row(name, performance.now() - t0, 'ОШИБКА: ' + (e.message || e), 'bad');
+    return null;
+  }
+}
+
+async function run() {
+  document.getElementById('rows').innerHTML = '';
+  for (const [n, u] of URLS) await check(n, u);
+
+  // сколько данных сайта накопилось
+  let lsSize = 0, keys = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    lsSize += (k.length + (localStorage.getItem(k) || '').length);
+    keys++;
+  }
+
+  const nav = performance.getEntriesByType('navigation')[0] || {};
+  const info = [
+    'Браузер: ' + navigator.userAgent,
+    'Соединение: ' + (navigator.connection ? navigator.connection.effectiveType + ' / ' + navigator.connection.downlink + ' Мбит' : 'нет данных'),
+    'localStorage: ' + keys + ' ключей, ' + (lsSize / 1024).toFixed(0) + ' КБ',
+    'Сайт загрузился (DOMContentLoaded): ' + (nav.domContentLoadedEventEnd ? nav.domContentLoadedEventEnd.toFixed(0) + ' мс' : '—'),
+    'Полная загрузка: ' + (nav.loadEventEnd ? nav.loadEventEnd.toFixed(0) + ' мс' : '—'),
+    'HTTP/2 поддержан: ' + (location.protocol === 'https:' ? 'да (https)' : 'нет'),
+    'Service Worker: ' + (navigator.serviceWorker && navigator.serviceWorker.controller ? 'АКТИВЕН (кэширует!)' : 'нет')
+  ].join('\n');
+
+  document.getElementById('info').textContent = info;
+}
+
+document.getElementById('run').onclick = run;
+run();
+</script>
+</body>
+</html>
