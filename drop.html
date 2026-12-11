@@ -1,11 +1,11 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0D12">
-<meta name="description" content="NoName Drop вЂ” С„Р°Р№Р»С‹ Рё СЌРєСЂР°РЅ С‚РµР»РµС„РѕРЅР° РЅР° РџРљ РїРѕ USB-РєР°Р±РµР»СЋ. Р‘РµР· РёРЅС‚РµСЂРЅРµС‚Р° Рё VPN.">
-<title>NoName Drop вЂ” С„Р°Р№Р»С‹ Рё СЌРєСЂР°РЅ С‚РµР»РµС„РѕРЅР° РїРѕ РєР°Р±РµР»СЋ</title>
+<meta name="description" content="NoName Drop — файлы и экран телефона на ПК по USB-кабелю. Без интернета и VPN.">
+<title>NoName Drop — файлы и экран телефона по кабелю</title>
 <link rel="icon" href="/drop.png">
 <style>
 :root{
@@ -31,7 +31,7 @@ body{
   line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
 }
 
-/* С€Р°РїРєР° */
+/* шапка */
 .top{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   max-width:1000px;margin:0 auto;padding:16px clamp(16px,4vw,30px);
@@ -50,7 +50,7 @@ body{
 
 main{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,30px) 56px}
 
-/* РіРµСЂРѕР№ */
+/* герой */
 .hero{padding:clamp(30px,6vh,60px) 0 0;text-align:center}
 .eyebrow{
   display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;
@@ -63,7 +63,7 @@ main{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,30px) 56px}
 .hero h1 .accent{color:var(--accent)}
 .hero p{max-width:56ch;margin:0 auto;color:var(--dim);font-size:clamp(14px,1.1vw,16px)}
 
-/* РєРЅРѕРїРєРё */
+/* кнопки */
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(22px,4vh,32px) 0 0}
 .btn{
   display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;
@@ -78,7 +78,7 @@ main{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,30px) 56px}
 .btn.solid .k{color:rgba(255,255,255,.7)}
 .btn.solid:hover{background:var(--accent-hover)}
 
-/* СЃС…РµРјР° */
+/* схема */
 .diagram{display:flex;justify-content:center;padding:clamp(26px,5vh,48px) 0}
 .diagram svg{width:min(480px,90vw);height:auto;display:block}
 .diagram .body{fill:none;stroke:#2A3040;stroke-width:2}
@@ -86,7 +86,7 @@ main{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,30px) 56px}
 .diagram .dash{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 6;opacity:.8}
 .diagram .dot{fill:var(--accent)}
 
-/* СЃРµРєС†РёРё */
+/* секции */
 section{margin-top:clamp(38px,7vh,72px)}
 .cap{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   color:var(--mute);margin:0 0 8px}
@@ -123,7 +123,7 @@ footer{
 footer a{color:var(--dim);text-decoration:none;transition:color .25s var(--ease)}
 footer a:hover{color:var(--accent)}
 
-/* ---------- СѓР±РёСЂР°РµРј СЃРёРЅСЋСЋ РѕР±РІРѕРґРєСѓ РїСЂРё С‚Р°РїРµ СЃ С‚РµР»РµС„РѕРЅР° ---------- */
+/* ---------- убираем синюю обводку при тапе с телефона ---------- */
 * { -webkit-tap-highlight-color: transparent; }
 
 button, a, input, select, textarea, summary, [role="button"], [tabindex] {
@@ -137,7 +137,7 @@ button:active, a:active, [role="button"]:active {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* РѕР±РІРѕРґРєР° РѕСЃС‚Р°С‘С‚СЃСЏ С‚РѕР»СЊРєРѕ РґР»СЏ СѓРїСЂР°РІР»РµРЅРёСЏ СЃ РєР»Р°РІРёР°С‚СѓСЂС‹ */
+/* обводка остаётся только для управления с клавиатуры */
 :focus:not(:focus-visible) { outline: none !important; }
 
 @media (max-width:560px){
@@ -148,7 +148,7 @@ button:active, a:active, [role="button"]:active {
   *{transition:none!important;animation:none!important}
 }
 
-/* РєРЅРѕРїРєР° В«в‹ЇВ» Рё РѕРєРЅРѕ РґСЂСѓРіРёС… РїР»Р°С‚С„РѕСЂРј */
+/* кнопка «⋯» и окно других платформ */
 .cta-more { position: relative; display: inline-flex; }
 .btn-more {
   width: 52px; height: 52px; border-radius: var(--r-md);
@@ -178,6 +178,27 @@ button:active, a:active, [role="button"]:active {
 }
 .plat-pop button.plat-disabled:hover { background: transparent; }
 .plat-pop button.plat-disabled .soon { color: var(--mute); font-style: italic; }
+
+/* ===== светлая тема ===== */
+body.light {
+  --bg:#f6f7fb; --panel:#ffffff; --panel-2:#f1f3f9; --line:#e3e6ef;
+  --text:#101322; --dim:#4b5568; --mute:#7b8496;
+}
+body.light .top { border-bottom-color:#e3e6ef; }
+body.light .card, body.light .step { background:#fff; border-color:#e6e9f2; }
+body.light .btn { background:#fff; border-color:#e3e6ef; color:#101322; }
+body.light .btn:hover { background:#f4f6fc; }
+body.light .btn.solid { background:#4f7cff; color:#fff; }
+body.light footer { border-top-color:#e3e6ef; }
+body.light .diagram .body { stroke:#c9d0e0; }
+
+.theme-btn {
+  width:36px; height:36px; border-radius:10px; border:1px solid var(--line);
+  background:var(--panel); color:var(--text); cursor:pointer; font-size:15px;
+  display:inline-flex; align-items:center; justify-content:center; margin-left:10px;
+}
+.theme-btn:hover { background:var(--panel-2); }
+
 </style>
 </head>
 <body>
@@ -187,33 +208,34 @@ button:active, a:active, [role="button"]:active {
     <img class="logo" src="/logo-mascot.png" alt="NoName Projects" width="34" height="26">
     <span class="brand-name">NoName <em>Projects</em></span>
   </div>
-  <a class="back" href="/">в†ђ РџСЂРѕРµРєС‚С‹</a>
+  <a class="back" href="/">← Проекты</a>
+  <button class="theme-btn" id="themeBtn" title="Тема">☾</button>
 </header>
 
 <main>
   <section class="hero">
-    <span class="eyebrow">USB В· Р±РµР· РёРЅС‚РµСЂРЅРµС‚Р° В· Р±РµР· VPN</span>
-    <h1>Р¤Р°Р№Р»С‹ Рё СЌРєСЂР°РЅ С‚РµР»РµС„РѕРЅР°<br><span class="accent">РЅР°РїСЂСЏРјСѓСЋ РїРѕ РєР°Р±РµР»СЋ</span></h1>
-    <p>РџРѕРґРєР»СЋС‡Рё С‚РµР»РµС„РѕРЅ Рє РєРѕРјРїСЊСЋС‚РµСЂСѓ вЂ” РѕС‚РїСЂР°РІР»СЏР№ Р»СЋР±С‹Рµ С„Р°Р№Р»С‹ РІ РѕР±Рµ СЃС‚РѕСЂРѕРЅС‹ Рё СЃРјРѕС‚СЂРё СЌРєСЂР°РЅ С‚РµР»РµС„РѕРЅР° Р±РµР· Р·Р°РґРµСЂР¶РµРє.</p>
+    <span class="eyebrow">USB · без интернета · без VPN</span>
+    <h1>Файлы и экран телефона<br><span class="accent">напрямую по кабелю</span></h1>
+    <p>Подключи телефон к компьютеру — отправляй любые файлы в обе стороны и смотри экран телефона без задержек.</p>
 
     <div class="cta">
       <a class="btn solid" href="/nnconf.exe" download>
-        <span class="k">РЈСЃС‚Р°РЅРѕРІС‰РёРє В· Windows 1d.3.2</span>
-        <span class="l">РЎРєР°С‡Р°С‚СЊ РґР»СЏ РџРљ</span>
+        <span class="k">Установщик · Windows 1d.3.2</span>
+        <span class="l">Скачать для ПК</span>
       </a>
       <a class="btn" href="/NoNameDrop-Android.apk" download>
         <span class="k">Android</span>
-        <span class="l">РЎРєР°С‡Р°С‚СЊ РґР»СЏ С‚РµР»РµС„РѕРЅР°</span>
+        <span class="l">Скачать для телефона</span>
       </a>
 
       <div class="cta-more">
-        <button class="btn-more" id="moreBtn" type="button" aria-label="Р”СЂСѓРіРёРµ РїР»Р°С‚С„РѕСЂРјС‹">в‹Ї</button>
+        <button class="btn-more" id="moreBtn" type="button" aria-label="Другие платформы">⋯</button>
         <div class="plat-pop" id="morePop">
           <a href="/nonamedrop-install.run" download style="text-decoration:none;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:var(--text);font:inherit;font-size:13.5px">
-            <span>Linux</span><span class="soon" style="margin-left:auto;font-size:11px;color:var(--mute)">СѓСЃС‚Р°РЅРѕРІС‰РёРє</span>
+            <span>Linux</span><span class="soon" style="margin-left:auto;font-size:11px;color:var(--mute)">установщик</span>
           </a>
           <button type="button" class="plat-disabled" disabled data-plat="mac">
-            <span>Apple Mac</span><span class="soon">РєРѕРіРґР°-РЅРёР±СѓРґСЊ СЃРґРµР»Р°РµРј</span>
+            <span>Apple Mac</span><span class="soon">когда-нибудь сделаем</span>
           </button>
         </div>
       </div>
@@ -234,55 +256,55 @@ button:active, a:active, [role="button"]:active {
   </div>
 
   <section>
-    <p class="cap">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</p>
-    <h2>Р§С‚Рѕ СѓРјРµРµС‚.</h2>
+    <p class="cap">Возможности</p>
+    <h2>Что умеет.</h2>
     <div class="grid">
       <article class="card">
         <span class="num">01</span>
-        <h3>Р›СЋР±С‹Рµ С„Р°Р№Р»С‹</h3>
-        <p>Р¤РѕС‚Рѕ, РІРёРґРµРѕ, APK, РґРѕРєСѓРјРµРЅС‚С‹, Р°СЂС…РёРІС‹ вЂ” Р±РµР· РѕР±Р»Р°РєРѕРІ Рё Р»РёРјРёС‚РѕРІ.</p>
+        <h3>Любые файлы</h3>
+        <p>Фото, видео, APK, документы, архивы — без облаков и лимитов.</p>
       </article>
       <article class="card">
         <span class="num">02</span>
-        <h3>Р—РµСЂРєР°Р»Рѕ СЌРєСЂР°РЅР°</h3>
-        <p>Р­РєСЂР°РЅ С‚РµР»РµС„РѕРЅР° РЅР° РџРљ РІ СЂРµР°Р»СЊРЅРѕРј РІСЂРµРјРµРЅРё, Р±РµР· Р·Р°РјРµС‚РЅРѕР№ Р·Р°РґРµСЂР¶РєРё.</p>
+        <h3>Зеркало экрана</h3>
+        <p>Экран телефона на ПК в реальном времени, без заметной задержки.</p>
       </article>
       <article class="card">
         <span class="num">03</span>
-        <h3>РџРѕ USB-РєР°Р±РµР»СЋ</h3>
-        <p>Р‘РµР· Wi-Fi Рё РёРЅС‚РµСЂРЅРµС‚Р°. РќР°РґС‘Р¶РЅРѕ Рё РЅР° РјР°РєСЃРёРјР°Р»СЊРЅРѕР№ СЃРєРѕСЂРѕСЃС‚Рё.</p>
+        <h3>По USB-кабелю</h3>
+        <p>Без Wi-Fi и интернета. Надёжно и на максимальной скорости.</p>
       </article>
       <article class="card">
         <span class="num">04</span>
-        <h3>Р’ РѕР±Рµ СЃС‚РѕСЂРѕРЅС‹</h3>
-        <p>РЎ С‚РµР»РµС„РѕРЅР° РЅР° РџРљ Рё РѕР±СЂР°С‚РЅРѕ вЂ” РѕРґРёРЅР°РєРѕРІРѕ РїСЂРѕСЃС‚Рѕ.</p>
+        <h3>В обе стороны</h3>
+        <p>С телефона на ПК и обратно — одинаково просто.</p>
       </article>
     </div>
   </section>
 
   <section>
-    <p class="cap">РџРѕСЂСЏРґРѕРє РґРµР№СЃС‚РІРёР№</p>
-    <h2>РўСЂРё С€Р°РіР°.</h2>
+    <p class="cap">Порядок действий</p>
+    <h2>Три шага.</h2>
     <div class="steps">
       <div class="step">
         <span class="n">1</span>
         <div>
-          <h3>Р’РєР»СЋС‡Рё USB-РѕС‚Р»Р°РґРєСѓ</h3>
-          <p>РќР°СЃС‚СЂРѕР№РєРё в†’ Рћ С‚РµР»РµС„РѕРЅРµ в†’ 7 С‚Р°РїРѕРІ РїРѕ В«РќРѕРјРµСЂ СЃР±РѕСЂРєРёВ» в†’ Р”Р»СЏ СЂР°Р·СЂР°Р±РѕС‚С‡РёРєРѕРІ в†’ USB-РѕС‚Р»Р°РґРєР°.</p>
+          <h3>Включи USB-отладку</h3>
+          <p>Настройки → О телефоне → 7 тапов по «Номер сборки» → Для разработчиков → USB-отладка.</p>
         </div>
       </div>
       <div class="step">
         <span class="n">2</span>
         <div>
-          <h3>РџРѕРґРєР»СЋС‡Рё РєР°Р±РµР»СЊ</h3>
-          <p>РЎРѕРµРґРёРЅРё С‚РµР»РµС„РѕРЅ СЃ РџРљ Рё СЂР°Р·СЂРµС€Рё РѕС‚Р»Р°РґРєСѓ РЅР° Р·Р°РїСЂРѕСЃ С‚РµР»РµС„РѕРЅР°.</p>
+          <h3>Подключи кабель</h3>
+          <p>Соедини телефон с ПК и разреши отладку на запрос телефона.</p>
         </div>
       </div>
       <div class="step">
         <span class="n">3</span>
         <div>
-          <h3>Р—Р°РїСѓСЃС‚Рё NoName Drop</h3>
-          <p>РћС‚РєСЂРѕР№ РїСЂРёР»РѕР¶РµРЅРёРµ РЅР° РџРљ вЂ” РѕС‚РїСЂР°РІР»СЏР№ С„Р°Р№Р»С‹ Рё СЃРјРѕС‚СЂРё СЌРєСЂР°РЅ.</p>
+          <h3>Запусти NoName Drop</h3>
+          <p>Открой приложение на ПК — отправляй файлы и смотри экран.</p>
         </div>
       </div>
     </div>
@@ -290,7 +312,7 @@ button:active, a:active, [role="button"]:active {
 </main>
 
 <footer>
-  NoName Projects В· <a href="/">РЅР° РіР»Р°РІРЅСѓСЋ</a>
+  NoName Projects · <a href="/">на главную</a>
 </footer>
 
 <script>
@@ -304,9 +326,24 @@ button:active, a:active, [role="button"]:active {
     b.onclick = function (e) {
       e.stopPropagation();
       pop.classList.remove('open');
-      alert('РЎР±РѕСЂРєР° РґР»СЏ ' + (b.dataset.plat === 'linux' ? 'Linux' : 'Mac') + ' РµС‰С‘ РІ СЂР°Р±РѕС‚Рµ.');
+      alert('Сборка для ' + (b.dataset.plat === 'linux' ? 'Linux' : 'Mac') + ' ещё в работе.');
     };
   });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('themeBtn');
+  function apply(light) {
+    document.body.classList.toggle('light', light);
+    if (b) b.textContent = light ? '☀' : '☾';
+  }
+  apply(localStorage.getItem('drop_theme') === 'light');
+  if (b) b.onclick = function () {
+    var light = !document.body.classList.contains('light');
+    localStorage.setItem('drop_theme', light ? 'light' : 'dark');
+    apply(light);
+  };
 })();
 </script>
 </body>
